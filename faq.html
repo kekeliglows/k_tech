@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071226">
+    <meta name="description" content="Posez vos questions à l’assistant FAQ K-TECH sur les services web, le dépannage informatique, les devis et les contacts.">
+    <title>Assistant FAQ — K-TECH | N'DJA BAHAM KEVIN</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <script src="faq.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="K-TECH, accueil">
+        <span class="brand-mark">K<span>-</span></span>
+        <span class="brand-name">TECH<small>Solutions numériques</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Services</a>
+        <a href="apropos.html">À propos</a>
+        <a href="faq.html" aria-current="page">Assistant FAQ</a>
+        <a class="nav-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-intro section-wrap">
+        <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Assistant FAQ</span></nav>
+        <p class="eyebrow"><span class="status-dot"></span> Assistant K-TECH</p>
+        <h1>Une question ?<br><span>On vous répond.</span></h1>
+        <p class="page-lead">Demandez des informations sur les services, les demandes de devis ou les moyens de contact. Choisissez une question ou écrivez la vôtre.</p>
+      </section>
+
+      <section class="assistant-section section-wrap">
+        <div class="assistant-layout">
+          <div class="assistant-panel">
+            <div class="assistant-topline">
+              <div class="assistant-avatar" aria-hidden="true">K</div>
+              <div><h2>Assistant K-TECH</h2><p><span class="status-dot"></span> Disponible · Guide intégré</p></div>
+              <span class="assistant-local-badge">LOCAL</span>
+            </div>
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation avec l’assistant">
+              <article class="chat-message is-assistant"><span class="chat-speaker">K-TECH</span><p>Bonjour ! Je peux vous renseigner sur les services web et informatiques de K-TECH, les devis et les contacts. Que souhaitez-vous savoir ?</p></article>
+            </div>
+            <div class="quick-questions" aria-label="Questions suggérées">
+              <button type="button" data-question="Quels services proposes-tu ?">Quels services proposes-tu ?</button>
+              <button type="button" data-question="Comment obtenir un devis ?">Comment obtenir un devis ?</button>
+              <button type="button" data-question="Quel est le contact WhatsApp ?">Quel est le contact WhatsApp ?</button>
+              <button type="button" data-question="Peux-tu aider avec un ordinateur lent ?">Aider avec un PC lent ?</button>
+            </div>
+            <form class="assistant-form" id="assistant-form">
+              <label class="visually-hidden" for="assistant-input">Votre question</label>
+              <input id="assistant-input" name="question" type="text" maxlength="400" placeholder="Écrivez votre question…" autocomplete="off" required>
+              <button type="submit" aria-label="Envoyer la question">Envoyer <span aria-hidden="true">↗</span></button>
+            </form>
+            <p class="assistant-disclaimer">Assistant FAQ local : réponses guidées par les informations K-TECH intégrées à ce site. Vos questions ne sont pas envoyées à un service externe.</p>
+          </div>
+          <aside class="assistant-side">
+            <p class="eyebrow">Pas besoin d’attendre</p>
+            <h2>Un vrai échange<br><span>avec Kevin.</span></h2>
+            <p>Pour un tarif, une disponibilité ou une question qui dépend de votre situation, contactez directement N'DJA BAHAM KEVIN. Le montant et les modalités sont à confirmer selon le besoin.</p>
+            <a class="button button-primary" href="contact.html">Voir les contacts <span aria-hidden="true">↗</span></a>
+            <div class="assistant-side-note"><span class="status-dot"></span><span>Les réponses automatiques résument les prestations présentées sur le site. Elles ne remplacent pas un devis personnalisé.</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="faq-content section-wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Les réponses essentielles</p><h2>Questions <span>fréquentes.</span></h2></div>
+          <p class="section-description">Retrouvez les informations disponibles sur l’offre K-TECH. Pour un point non précisé, demandez confirmation directement.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>Quels services propose K-TECH ?</summary><p>K-TECH propose la création de sites web et de pages professionnelles, ainsi que l’installation et l’assistance informatique : Windows, Office et logiciels, optimisation de PC, antivirus, maintenance, dépannage et déblocage de téléphone.</p></details>
+          <details><summary>Quels types d’activités peuvent avoir un site ?</summary><p>Les services web s’adressent notamment aux entreprises, boutiques, restaurants et salons qui souhaitent présenter leur activité, leurs services et leurs coordonnées en ligne.</p></details>
+          <details><summary>Le site peut-il s’afficher sur téléphone et inclure WhatsApp ou Maps ?</summary><p>Les prestations mentionnent une présentation adaptée au mobile, un contact WhatsApp et un itinéraire Google Maps. Les éléments exacts à intégrer sont à définir avec vous.</p></details>
+          <details><summary>Le site comprend-il une boutique en ligne et le paiement ?</summary><p>Les informations disponibles présentent des sites pour boutiques et commerces, mais ne précisent pas les fonctions de panier ou de paiement en ligne. Décrivez le résultat attendu à Kevin pour vérifier les options et le devis.</p></details>
+          <details><summary>Quels systèmes Windows peuvent être installés ?</summary><p>Les supports K-TECH mentionnent Windows 7, 8, 10 et 11. La version installable dépend de la compatibilité de l’ordinateur et de la licence disponible ; à confirmer avant l’intervention.</p></details>
+          <details><summary>Quels outils bureautiques et logiciels sont concernés ?</summary><p>L’offre mentionne Microsoft Office, notamment Word, Excel et PowerPoint, ainsi que l’installation de logiciels. Indiquez le nom du logiciel souhaité et la configuration de votre appareil.</p></details>
+          <details><summary>Mon ordinateur est lent : que peut faire K-TECH ?</summary><p>Le catalogue comprend le nettoyage et l’optimisation d’ordinateurs lents, la maintenance et l’installation d’antivirus. La cause exacte et la solution appropriée doivent être évaluées selon l’appareil.</p></details>
+          <details><summary>K-TECH aide-t-il pour les téléphones ?</summary><p>Le déblocage de téléphone fait partie des prestations mentionnées. Le modèle et la situation pouvant changer la solution, contactez Kevin avant de vous déplacer ou d’organiser une intervention.</p></details>
+          <details><summary>Quel est le prix et combien de temps faut-il ?</summary><p>Les prix ne sont pas publiés et les délais ne sont pas précisés. Chaque tarif, délai et modalité est à confirmer après échange sur le service demandé.</p></details>
+          <details><summary>Comment demander un devis ou une assistance à domicile ?</summary><p>Écrivez sur WhatsApp au 93 32 63 88 ou à bahamkevinsonn@gmail.com. Présentez votre besoin et, pour un dépannage, le modèle de l’appareil et le problème observé. La zone et la disponibilité sont à confirmer directement.</p></details>
+          <details><summary>Comment joindre N'DJA BAHAM KEVIN ?</summary><p>WhatsApp / téléphone : 93 32 63 88. E-mail : bahamkevinsonn@gmail.com. Utilisez aussi les liens sociaux sur la page Contact.</p></details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="index.html">K<span>-</span>TECH</a>
+      <p>Création web & assistance informatique</p>
+      <nav class="footer-nav" aria-label="Liens de pied de page"><a href="services.html">Services</a><a href="apropos.html">À propos</a><a href="faq.html">FAQ</a></nav>
+      <a href="contact.html">Contact ↑</a>
+      <span class="copyright">© <span id="current-year">2026</span> N'DJA BAHAM KEVIN</span>
+    </footer>
+  </body>
+</html>

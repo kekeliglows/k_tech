@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071226">
+    <meta name="description" content="Catalogue des services K-TECH : création de sites web et assistance informatique par N'DJA BAHAM KEVIN.">
+    <title>Services K-TECH — N'DJA BAHAM KEVIN</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="K-TECH, accueil">
+        <span class="brand-mark">K<span>-</span></span>
+        <span class="brand-name">TECH<small>Solutions numériques</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu"><span></span><span></span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="apropos.html">À propos</a>
+        <a href="faq.html">Assistant FAQ</a>
+        <a class="nav-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="services-page">
+      <section class="page-intro section-wrap">
+        <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
+        <p class="eyebrow"><span class="status-dot"></span> Le catalogue K-TECH</p>
+        <h1>Choisissez le service<br><span>qu’il vous faut.</span></h1>
+        <p class="page-lead">Création web ou assistance informatique : découvrez les solutions disponibles et demandez un devis personnalisé en un clic.</p>
+      </section>
+
+      <section class="services section-wrap" id="services">
+        <div class="catalog-toolbar">
+          <div class="catalog-filters" role="group" aria-label="Filtrer les services">
+            <button class="catalog-filter is-active" type="button" data-filter="all" aria-pressed="true">Tous les services <span>6</span></button>
+            <button class="catalog-filter" type="button" data-filter="web" aria-pressed="false">Création web</button>
+            <button class="catalog-filter" type="button" data-filter="informatique" aria-pressed="false">Informatique</button>
+          </div>
+          <label class="catalog-search">
+            <span aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Rechercher un service</span>
+            <input id="service-search" type="search" placeholder="Rechercher un service…" autocomplete="off">
+          </label>
+        </div>
+        <div class="catalog-results">
+          <h2>Nos prestations</h2>
+          <p id="catalog-count" role="status" aria-live="polite">6 services</p>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <article class="product-card" data-category="web" data-search="site vitrine entreprise professionnel page internet">
+            <div class="product-art art-site" aria-hidden="true">
+              <span class="art-overline">K-TECH / WEB</span>
+              <div class="browser-mock"><div class="browser-bar"><i></i><i></i><i></i><span>votre-entreprise.com</span></div><div class="browser-content"><span class="mock-kicker">BIENVENUE</span><span class="mock-title">Votre activité,<br>en ligne.</span><span class="mock-button">En savoir plus</span><span class="mock-photo"></span></div></div>
+              <span class="art-index">01</span>
+            </div>
+            <div class="product-info">
+              <div class="product-meta"><span>Création web</span><span class="quote-status"><i></i>Sur devis</span></div>
+              <h3>Site vitrine professionnel</h3>
+              <p>Présentez votre entreprise, vos services et vos coordonnées avec un site clair et moderne.</p>
+              <div class="product-tags"><span>Site vitrine</span><span>Sur mesure</span></div>
+              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="contact.html">Demander un devis <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="web" data-search="site boutique restaurant salon commerce page établissement">
+            <div class="product-art art-shop" aria-hidden="true">
+              <span class="art-overline">K-TECH / PRO</span>
+              <div class="shop-mock"><div class="shop-top"><span class="shop-logo">MAISON<span>.</span></span><span class="shop-menu">ACCUEIL&nbsp;&nbsp; SERVICES&nbsp;&nbsp; CONTACT</span></div><div class="shop-hero"><span>LE SAVOIR-FAIRE<br>À VOTRE PORTÉE</span><i>Découvrir&nbsp; →</i></div><div class="shop-items"><i></i><i></i><i></i></div></div>
+              <span class="art-index">02</span>
+            </div>
+            <div class="product-info">
+              <div class="product-meta"><span>Site professionnel</span><span class="quote-status"><i></i>Sur devis</span></div>
+              <h3>Boutique, restaurant & salon</h3>
+              <p>Une page adaptée à votre commerce pour mettre en valeur vos produits, votre menu ou vos prestations.</p>
+              <div class="product-tags"><span>Commerce</span><span>Restaurant</span></div>
+              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="contact.html">Demander un devis <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="web" data-search="mobile téléphone whatsapp google maps visibilité maintenance mise à jour site">
+            <div class="product-art art-mobile" aria-hidden="true">
+              <span class="art-overline">K-TECH / CONNECTÉ</span>
+              <div class="phone-mock"><span class="phone-speaker"></span><span class="phone-map"><i></i><b>+</b></span><span class="phone-dock"><i>W</i><i>⌖</i></span></div>
+              <span class="art-callout">Visible partout <b>↗</b></span><span class="art-index">03</span>
+            </div>
+            <div class="product-info">
+              <div class="product-meta"><span>Web & visibilité</span><span class="quote-status"><i></i>Sur devis</span></div>
+              <h3>Web adapté au mobile</h3>
+              <p>Un site rapide sur téléphone, avec contact WhatsApp, itinéraire Google Maps et mise à jour possible.</p>
+              <div class="product-tags"><span>Mobile</span><span>WhatsApp</span><span>Google Maps</span></div>
+              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="contact.html">Demander un devis <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="informatique" data-search="windows office activation word excel powerpoint installation logiciel ordinateur pc">
+            <div class="product-art art-office" aria-hidden="true">
+              <span class="art-overline">K-TECH / PC</span>
+              <div class="desktop-mock"><span class="desktop-mark">K<span>+</span></span><div class="desktop-apps"><i>W</i><i>X</i><i>P</i></div><span class="desktop-caption">PRÊT À TRAVAILLER</span></div>
+              <span class="art-index">04</span>
+            </div>
+            <div class="product-info">
+              <div class="product-meta"><span>Installation</span><span class="quote-status"><i></i>Sur devis</span></div>
+              <h3>Windows & Microsoft Office</h3>
+              <p>Installation et configuration de Windows, Office, Word, Excel, PowerPoint et de vos logiciels.</p>
+              <div class="product-tags"><span>Windows</span><span>Office</span></div>
+              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="contact.html">Demander un devis <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="informatique" data-search="dépannage entretien nettoyage pc lent antivirus sécurité maintenance mise à jour">
+            <div class="product-art art-care" aria-hidden="true">
+              <span class="art-overline">K-TECH / ENTRETIEN</span>
+              <div class="care-panel"><span class="care-shield">✓</span><span class="care-title">VOTRE PC<br>EN FORME</span><span class="care-meter"><i></i></span><span class="care-caption">NETTOYAGE · PROTECTION</span></div>
+              <span class="art-index">05</span>
+            </div>
+            <div class="product-info">
+              <div class="product-meta"><span>Dépannage & sécurité</span><span class="quote-status"><i></i>Sur devis</span></div>
+              <h3>Entretien & sécurité du PC</h3>
+              <p>Nettoyage des ordinateurs lents, installation d’antivirus, mises à jour et maintenance.</p>
+              <div class="product-tags"><span>Optimisation</span><span>Antivirus</span></div>
+              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="contact.html">Demander un devis <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+
+          <article class="product-card" data-category="informatique" data-search="assistance domicile téléphone déblocage intervention informatique aide">
+            <div class="product-art art-help" aria-hidden="true">
+              <span class="art-overline">K-TECH / ASSISTANCE</span>
+              <div class="help-device"><span class="help-screen"><b>⌘</b><i></i><i></i><i></i></span><span class="help-phone"><i></i></span></div>
+              <span class="art-callout">À vos côtés <b>✳</b></span><span class="art-index">06</span>
+            </div>
+            <div class="product-info">
+              <div class="product-meta"><span>Assistance</span><span class="quote-status"><i></i>Sur devis</span></div>
+              <h3>Dépannage & assistance à domicile</h3>
+              <p>Un accompagnement informatique de proximité, y compris pour le déblocage de téléphone.</p>
+              <div class="product-tags"><span>À domicile</span><span>Téléphone</span></div>
+              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="contact.html">Demander un devis <span aria-hidden="true">↗</span></a></div>
+            </div>
+          </article>
+        </div>
+        <p class="catalog-empty" id="catalog-empty" hidden>Aucun service ne correspond à votre recherche. Essayez un autre mot-clé.</p>
+        <div class="service-note"><strong>Vous hésitez ?</strong><span>Décrivez votre besoin, K-TECH vous orientera vers la solution adaptée.</span><a href="contact.html">Parler de mon projet <span aria-hidden="true">→</span></a></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="index.html">K<span>-</span>TECH</a>
+      <p>Création web & assistance informatique</p>
+      <nav class="footer-nav" aria-label="Liens de pied de page"><a href="services.html">Services</a><a href="apropos.html">À propos</a><a href="faq.html">FAQ</a></nav>
+      <a href="contact.html">Contact ↑</a>
+      <span class="copyright">© <span id="current-year">2026</span> N'DJA BAHAM KEVIN</span>
+    </footer>
+  </body>
+</html>

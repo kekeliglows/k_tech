@@ -1,0 +1,10 @@
+# Local editor configuration and temporary files
+/.claude/
+/links.txt
+/~$*
+/~WRL*
+
+# Source images are not used by the public pages
+/assets/00.jpeg
+/assets/im1.jpeg
+/assets/moi.jpeg
