@@ -3,7 +3,7 @@ const assistantInput = document.querySelector("#assistant-input");
 const chatMessages = document.querySelector("#chat-messages");
 const quickQuestions = document.querySelector(".quick-questions");
 
-const whatsappUrl = "https://api.whatsapp.com/message/VQN4ALXJA67ZB1?autoload=1&app_absent=0";
+const whatsappUrl = "https://wa.me/message/5INQ64EBCUZRP1";
 const contactActions = [
   { href: whatsappUrl, label: "Écrire sur WhatsApp", external: true },
   { href: "mailto:bahamkevinsonn@gmail.com", label: "Envoyer un e-mail" }
