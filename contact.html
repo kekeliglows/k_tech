@@ -9,6 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="contact.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -68,6 +69,33 @@
             </div>
           </div>
           <span class="contact-decoration" aria-hidden="true">K</span>
+        </div>
+      </section>
+
+      <section class="message-builder section-wrap" aria-labelledby="message-builder-title">
+        <div class="message-builder-heading">
+          <p class="eyebrow"><span class="status-dot"></span> Message prérempli</p>
+          <h2 id="message-builder-title">Choisissez un service,<br><span>préparez votre message.</span></h2>
+          <p>Sélectionnez votre besoin et ajoutez quelques détails si vous le souhaitez. WhatsApp s’ouvrira avec un message prêt à être relu et envoyé.</p>
+        </div>
+        <div class="message-builder-form" id="message-builder">
+          <label for="requested-service">Quel service vous intéresse ?</label>
+          <select id="requested-service" name="service">
+            <option value="" selected disabled>Choisir un service…</option>
+            <option value="site-vitrine">Création d’un site vitrine</option>
+            <option value="site-commerce">Site pour boutique, restaurant ou salon</option>
+            <option value="site-mobile">Site mobile, WhatsApp ou Google Maps</option>
+            <option value="windows-office">Installation de Windows ou Office</option>
+            <option value="maintenance-pc">Dépannage, entretien ou antivirus pour PC</option>
+            <option value="telephone">Assistance ou déblocage de téléphone</option>
+            <option value="domicile">Assistance informatique à domicile</option>
+            <option value="autre">Autre demande</option>
+          </select>
+          <label for="request-details">Précisions <span>(facultatif)</span></label>
+          <textarea id="request-details" name="details" rows="3" maxlength="500" placeholder="Ex. : modèle de l’appareil, nom de votre activité ou description du besoin"></textarea>
+          <p class="message-preview" id="message-preview" aria-live="polite">Choisissez un service pour préparer votre message.</p>
+          <a class="button button-primary" id="prepare-whatsapp" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Continuer sur WhatsApp <span aria-hidden="true">↗</span></a>
+          <p class="message-builder-note">Le message ne sera pas envoyé automatiquement : vous pourrez le modifier et confirmer l’envoi dans WhatsApp.</p>
         </div>
       </section>
 
