@@ -64,18 +64,27 @@ if (quoteContent) {
 
     function updateQuoteMessage() {
       const details = quoteDetails.value.trim();
-      const message = `${service.message}${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci.`;
+      const message = `${service.message}\n\nAperçu du service : ${service.description}${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci.`;
       quoteMessage.value = message;
-      whatsappLink.href = whatsappUrl;
+      whatsappLink.removeAttribute("href");
+      whatsappLink.setAttribute("aria-disabled", "true");
+      whatsappLink.setAttribute("tabindex", "-1");
     }
 
     quoteDetails.addEventListener("input", updateQuoteMessage);
     copyButton.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(quoteMessage.value);
-        sendStatus.textContent = "Message copié. Ouvrez WhatsApp et collez-le dans la conversation.";
+        whatsappLink.href = whatsappUrl;
+        whatsappLink.setAttribute("aria-disabled", "false");
+        whatsappLink.removeAttribute("tabindex");
+        sendStatus.textContent = "Message copié. Cliquez sur « 2. Ouvrir WhatsApp », collez le message dans la conversation, puis envoyez-le.";
       } catch (error) {
-        sendStatus.textContent = "Copie automatique impossible. Sélectionnez le message ci-dessus et copiez-le manuellement.";
+        quoteMessage.select();
+        whatsappLink.href = whatsappUrl;
+        whatsappLink.setAttribute("aria-disabled", "false");
+        whatsappLink.removeAttribute("tabindex");
+        sendStatus.textContent = "Copie automatique impossible. Copiez manuellement le message sélectionné, puis ouvrez WhatsApp et collez-le dans la conversation.";
       }
     });
     updateQuoteMessage();
