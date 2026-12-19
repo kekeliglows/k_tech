@@ -5,6 +5,8 @@ if (messageBuilder) {
   const detailsInput = messageBuilder.querySelector("#request-details");
   const messagePreview = messageBuilder.querySelector("#message-preview");
   const prepareLink = messageBuilder.querySelector("#prepare-whatsapp");
+  const copyButton = messageBuilder.querySelector("#copy-whatsapp-message");
+  const status = messageBuilder.querySelector("#message-builder-status");
   const whatsappUrl = "https://wa.me/message/5INQ64EBCUZRP1";
 
   const serviceLabels = {
@@ -23,8 +25,7 @@ if (messageBuilder) {
     if (!service) return "";
 
     const details = detailsInput.value.trim();
-    const message = `Bonjour Kevin, je souhaite un renseignement et un devis pour ${service}.${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci.`;
-    return `${whatsappUrl}?text=${encodeURIComponent(message)}`;
+    return `Bonjour Kevin, je souhaite un renseignement et un devis pour ${service}.${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci.`;
   }
 
   function updateMessagePreview() {
@@ -35,16 +36,27 @@ if (messageBuilder) {
       prepareLink.removeAttribute("href");
       prepareLink.setAttribute("aria-disabled", "true");
       prepareLink.setAttribute("tabindex", "-1");
-      messagePreview.textContent = "Choisissez un service pour préparer votre message.";
+      copyButton.disabled = true;
+      messagePreview.value = "Choisissez un service pour préparer votre message.";
       return;
     }
 
-    prepareLink.href = getPreparedMessage();
+    prepareLink.href = whatsappUrl;
     prepareLink.setAttribute("aria-disabled", "false");
     prepareLink.removeAttribute("tabindex");
-    messagePreview.textContent = `Message préparé : « Bonjour Kevin, je souhaite un renseignement et un devis pour ${service}.${details ? ` Précisions sur mon besoin : ${details}` : ""} »`;
+    copyButton.disabled = false;
+    messagePreview.value = getPreparedMessage();
+    status.textContent = "Copiez le message, ouvrez WhatsApp, puis collez-le dans la conversation.";
   }
 
   messageBuilder.addEventListener("input", updateMessagePreview);
   messageBuilder.addEventListener("change", updateMessagePreview);
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(messagePreview.value);
+      status.textContent = "Message copié. Ouvrez WhatsApp et collez-le dans la conversation.";
+    } catch (error) {
+      status.textContent = "Copie automatique impossible. Sélectionnez le message ci-dessus et copiez-le manuellement.";
+    }
+  });
 }

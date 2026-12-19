@@ -45,8 +45,8 @@
           </div>
           <div class="contact-aside">
             <span class="contact-spark" aria-hidden="true">✳</span>
-            <p class="contact-label">Téléphone / WhatsApp</p>
-            <a class="contact-phone" href="tel:+22993326388">93 32 63 88 <span aria-hidden="true">↗</span></a>
+            <p class="contact-label">WhatsApp</p>
+            <a class="contact-phone" href="https://wa.me/message/5INQ64EBCUZRP1" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp <span aria-hidden="true">↗</span></a>
             <div class="contact-rule"></div>
             <p class="contact-label">E-mail & réseaux sociaux</p>
             <div class="social-links">
@@ -76,7 +76,7 @@
         <div class="message-builder-heading">
           <p class="eyebrow"><span class="status-dot"></span> Message prérempli</p>
           <h2 id="message-builder-title">Choisissez un service,<br><span>préparez votre message.</span></h2>
-          <p>Sélectionnez votre besoin et ajoutez quelques détails si vous le souhaitez. WhatsApp s’ouvrira avec un message prêt à être relu et envoyé.</p>
+          <p>Sélectionnez votre besoin, ajoutez des précisions si nécessaire, puis copiez le message avant d’ouvrir WhatsApp.</p>
         </div>
         <div class="message-builder-form" id="message-builder">
           <label for="requested-service">Quel service vous intéresse ?</label>
@@ -93,9 +93,13 @@
           </select>
           <label for="request-details">Précisions <span>(facultatif)</span></label>
           <textarea id="request-details" name="details" rows="3" maxlength="500" placeholder="Ex. : modèle de l’appareil, nom de votre activité ou description du besoin"></textarea>
-          <p class="message-preview" id="message-preview" aria-live="polite">Choisissez un service pour préparer votre message.</p>
-          <a class="button button-primary" id="prepare-whatsapp" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Continuer sur WhatsApp <span aria-hidden="true">↗</span></a>
-          <p class="message-builder-note">Le message ne sera pas envoyé automatiquement : vous pourrez le modifier et confirmer l’envoi dans WhatsApp.</p>
+          <label for="message-preview">Message prêt à copier</label>
+          <textarea class="message-preview" id="message-preview" rows="4" readonly aria-live="polite">Choisissez un service pour préparer votre message.</textarea>
+          <div class="message-builder-actions">
+            <button class="button button-outline" id="copy-whatsapp-message" type="button" disabled>Copier le message</button>
+            <a class="button button-primary" id="prepare-whatsapp" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Ouvrir WhatsApp <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="message-builder-note" id="message-builder-status" aria-live="polite">Choisissez un service, copiez le message, puis collez-le dans la conversation WhatsApp.</p>
         </div>
       </section>
 

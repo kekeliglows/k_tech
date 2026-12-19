@@ -53,6 +53,8 @@ if (quoteContent) {
     const quoteDetails = document.querySelector("#quote-details");
     const quoteMessage = document.querySelector("#quote-message");
     const whatsappLink = document.querySelector("#quote-whatsapp");
+    const copyButton = document.querySelector("#copy-quote-message");
+    const sendStatus = document.querySelector("#quote-send-status");
 
     serviceName.textContent = service.name;
     document.querySelector("#quote-page-title").textContent = service.name;
@@ -64,10 +66,18 @@ if (quoteContent) {
       const details = quoteDetails.value.trim();
       const message = `${service.message}${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci.`;
       quoteMessage.value = message;
-      whatsappLink.href = `${whatsappUrl}?text=${encodeURIComponent(message)}`;
+      whatsappLink.href = whatsappUrl;
     }
 
     quoteDetails.addEventListener("input", updateQuoteMessage);
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(quoteMessage.value);
+        sendStatus.textContent = "Message copié. Ouvrez WhatsApp et collez-le dans la conversation.";
+      } catch (error) {
+        sendStatus.textContent = "Copie automatique impossible. Sélectionnez le message ci-dessus et copiez-le manuellement.";
+      }
+    });
     updateQuoteMessage();
   }
 }

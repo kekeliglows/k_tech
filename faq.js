@@ -112,7 +112,7 @@ const knowledgeBase = [
   {
     priority: 5,
     terms: ["email", "e-mail", "mail", "adresse mail", "téléphone", "numéro", "contacter", "contact", "joindre", "appeler", "whatsapp"],
-    answer: "Vous pouvez joindre N'DJA BAHAM KEVIN par WhatsApp ou téléphone au 93 32 63 88, ou par e-mail à bahamkevinsonn@gmail.com.",
+    answer: "Vous pouvez joindre N'DJA BAHAM KEVIN avec le lien WhatsApp fourni sur la page Contact ou par e-mail à bahamkevinsonn@gmail.com.",
     actions: contactActions
   },
   {
