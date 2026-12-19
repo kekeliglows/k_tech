@@ -5,6 +5,7 @@ if (messageBuilder) {
   const detailsInput = messageBuilder.querySelector("#request-details");
   const messagePreview = messageBuilder.querySelector("#message-preview");
   const prepareLink = messageBuilder.querySelector("#prepare-whatsapp");
+  const whatsappPhone = "22993326388";
 
   const serviceLabels = {
     "site-vitrine": "la création d’un site vitrine",
@@ -23,7 +24,7 @@ if (messageBuilder) {
 
     const details = detailsInput.value.trim();
     const message = `Bonjour Kevin, je souhaite un renseignement et un devis pour ${service}.${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci.`;
-    return `https://wa.me/message/5INQ64EBCUZRP1?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`;
   }
 
   function updateMessagePreview() {
