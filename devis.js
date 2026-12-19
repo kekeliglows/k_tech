@@ -3,47 +3,109 @@ const whatsappShareUrl = "https://wa.me/?text=";
 
 if (quoteContent) {
   const serviceCatalog = {
-    "site-vitrine": {
-      name: "Site vitrine professionnel",
+    "site-vitrine-simple": {
+      name: "Site web vitrine simple · 1 page",
       category: "CRÉATION WEB",
-      description: "Présentez votre entreprise, vos services et vos coordonnées avec un site clair adapté à votre activité.",
-      priceGuide: "Repère publié au Togo : 150 000 à 250 000 FCFA pour un site de 1 à 5 pages, adapté au mobile, avec formulaire de contact et SEO de base. Ce n’est pas un tarif K-TECH.",
-      message: "Bonjour Kevin, je souhaite un devis pour la création d’un site vitrine professionnel."
+      description: "Une page web pour présenter votre activité, vos services et vos coordonnées.",
+      price: "Dès 60 000 F CFA",
+      priceDetails: "Prix de départ communiqué par K-TECH pour un site vitrine simple d’une page.",
+      message: "Bonjour Kevin, je souhaite un devis pour un site web vitrine simple d’une page."
+    },
+    "site-vitrine": {
+      name: "Site web vitrine multipage",
+      category: "CRÉATION WEB",
+      description: "Un site de plusieurs pages pour détailler votre activité, vos services et vos coordonnées.",
+      price: "Dès 100 000 F CFA",
+      priceDetails: "Prix de départ communiqué par K-TECH pour un site vitrine multipage.",
+      message: "Bonjour Kevin, je souhaite un devis pour un site web vitrine multipage."
     },
     "site-commerce": {
       name: "Boutique, restaurant & salon",
       category: "SITE PROFESSIONNEL",
       description: "Mettez en valeur votre commerce, votre menu ou vos prestations sur une page adaptée à votre activité.",
-      priceGuide: "Une page de présentation peut se rapprocher du repère vitrine (150 000 à 250 000 FCFA). Pour l’e-commerce, un prestataire publie 250 000 à 500 000 FCFA ; un autre annonce une boutique simple dès 400 000 FCFA et une offre professionnelle entre 900 000 et 2 800 000 FCFA. Ces repères externes ne sont pas ceux de K-TECH.",
+      price: "Sur devis",
+      priceDetails: "Le prix dépend du contenu et des fonctionnalités souhaitées pour le commerce.",
       message: "Bonjour Kevin, je souhaite un devis pour un site présentant mon activité de boutique, restaurant ou salon."
     },
     "site-mobile": {
       name: "Web adapté au mobile",
       category: "WEB & VISIBILITÉ",
       description: "Un site adapté au téléphone avec les options de contact WhatsApp, d’itinéraire Google Maps ou de mise à jour à préciser selon votre projet.",
-      priceGuide: "Le repère publié pour un site vitrine (150 000 à 250 000 FCFA) inclut déjà l’affichage mobile. Les sources consultées ne donnent pas de supplément public fiable pour WhatsApp ou Maps ; ces options sont à chiffrer selon le projet.",
+      price: "Sur devis",
+      priceDetails: "Le tarif des intégrations WhatsApp, Google Maps et des mises à jour est à confirmer selon le projet.",
       message: "Bonjour Kevin, je souhaite un devis pour un site adapté au mobile avec les options WhatsApp, Google Maps ou mise à jour qui correspondent à mon besoin."
     },
     "windows-office": {
-      name: "Windows & Microsoft Office",
+      name: "Installation de Windows 7/10/11",
       category: "INSTALLATION",
-      description: "Installation et configuration de Windows, d’Office, de Word, Excel, PowerPoint ou d’un logiciel à préciser.",
-      priceGuide: "Aucun tarif local public vérifiable n’a été trouvé pour la main-d’œuvre d’installation. Demandez un devis K-TECH ; le coût d’une licence valide, si nécessaire, est distinct.",
-      message: "Bonjour Kevin, je souhaite un devis pour l’installation ou la configuration de Windows, Microsoft Office ou d’un logiciel."
+      description: "Installation de Windows 7, 10 ou 11 selon la compatibilité de l’ordinateur.",
+      price: "5 000 F CFA",
+      priceDetails: "Le coût d’une licence Windows valide est en supplément. Office et les autres logiciels ont un tarif distinct.",
+      message: "Bonjour Kevin, je souhaite un devis pour l’installation de Windows 7, 10 ou 11."
+    },
+    "office-logiciels": {
+      name: "Installation Office & logiciels",
+      category: "BUREAUTIQUE",
+      description: "Installation ou configuration de Microsoft Office ou d’un logiciel à préciser.",
+      price: "Sur devis",
+      priceDetails: "Le prix d’une licence valide, si nécessaire, est à confirmer séparément.",
+      message: "Bonjour Kevin, je souhaite un devis pour l’installation d’Office ou d’un logiciel."
+    },
+    "diagnostic-informatique": {
+      name: "Diagnostic informatique",
+      category: "DIAGNOSTIC",
+      description: "Diagnostic d’un ordinateur ou d’un problème informatique.",
+      price: "2 000 F CFA",
+      priceDetails: "Tarif communiqué par K-TECH pour le diagnostic informatique.",
+      message: "Bonjour Kevin, je souhaite demander un diagnostic informatique."
+    },
+    "deblocage-telephone": {
+      name: "Déblocage téléphone",
+      category: "ASSISTANCE MOBILE",
+      description: "Déblocage de téléphone selon le modèle et le type de verrouillage.",
+      price: "Dès 5 000 F CFA",
+      priceDetails: "Prix de départ communiqué par K-TECH ; à confirmer selon le modèle et le blocage.",
+      message: "Bonjour Kevin, je souhaite un devis pour le déblocage de mon téléphone."
     },
     "maintenance-pc": {
-      name: "Entretien & sécurité du PC",
+      name: "Maintenance complète PC",
       category: "DÉPANNAGE & SÉCURITÉ",
-      description: "Nettoyage d’un ordinateur lent, maintenance, mises à jour ou installation d’un antivirus selon la situation.",
-      priceGuide: "Une annonce de réparation PC à Lomé affiche « prix sur demande » et indique un diagnostic/devis gratuit, mais aucun prix de réparation. Le montant K-TECH dépendra du diagnostic et des pièces éventuelles.",
-      message: "Bonjour Kevin, je souhaite un devis pour l’entretien, le dépannage ou la sécurité de mon ordinateur."
+      description: "Entretien complet de l’ordinateur, à préciser selon son état et votre besoin.",
+      price: "Dès 8 000 F CFA",
+      priceDetails: "Prix de départ communiqué par K-TECH ; le contenu exact de l’intervention est à confirmer.",
+      message: "Bonjour Kevin, je souhaite un devis pour une maintenance complète de mon PC."
+    },
+    "nettoyage-physique-pc": {
+      name: "Nettoyage physique PC",
+      category: "ENTRETIEN",
+      description: "Nettoyage physique de l’ordinateur.",
+      price: "5 000 F CFA",
+      priceDetails: "Tarif communiqué par K-TECH pour le nettoyage physique du PC.",
+      message: "Bonjour Kevin, je souhaite faire nettoyer physiquement mon PC."
+    },
+    "optimisation-pc": {
+      name: "Nettoyage & optimisation PC",
+      category: "OPTIMISATION",
+      description: "Nettoyage logiciel et optimisation des performances de l’ordinateur.",
+      price: "3 000 F CFA",
+      priceDetails: "Tarif communiqué par K-TECH pour le nettoyage et l’optimisation du PC.",
+      message: "Bonjour Kevin, je souhaite un nettoyage et une optimisation de mon PC."
+    },
+    "pack-entretien-pc": {
+      name: "Pack Entretien PC",
+      category: "FORFAIT ENTRETIEN",
+      description: "Pack d’entretien informatique pour PC.",
+      price: "7 000 F CFA",
+      priceDetails: "Tarif communiqué par K-TECH ; les éléments inclus dans le pack sont à confirmer.",
+      message: "Bonjour Kevin, je souhaite le Pack Entretien PC."
     },
     assistance: {
-      name: "Dépannage & assistance à domicile",
+      name: "Assistance informatique à domicile",
       category: "ASSISTANCE",
-      description: "Expliquez votre besoin informatique, votre demande d’assistance à domicile ou votre problème de téléphone.",
-      priceGuide: "Aucun tarif public local vérifiable n’a été trouvé pour l’assistance à domicile ou le déblocage de téléphone. Le devis dépend du modèle, du problème et du lieu d’intervention.",
-      message: "Bonjour Kevin, je souhaite un devis pour une assistance informatique, un dépannage à domicile ou un problème de téléphone."
+      description: "Assistance informatique à domicile selon le problème et le lieu d’intervention.",
+      price: "Sur devis",
+      priceDetails: "Disponibilité et frais de déplacement à confirmer avec K-TECH.",
+      message: "Bonjour Kevin, je souhaite un devis pour une assistance informatique à domicile."
     }
   };
 
@@ -57,6 +119,7 @@ if (quoteContent) {
   } else {
     const serviceName = document.querySelector("#quote-service-name");
     const quoteDetails = document.querySelector("#quote-details");
+    const quotePrice = document.querySelector("#quote-price");
     const quotePriceGuide = document.querySelector("#quote-price-guide");
     const quoteMessage = document.querySelector("#quote-message");
     const whatsappLink = document.querySelector("#quote-whatsapp");
@@ -67,12 +130,13 @@ if (quoteContent) {
     document.querySelector("#quote-page-title").textContent = service.name;
     document.querySelector("#quote-category").textContent = service.category;
     document.querySelector("#quote-description").textContent = service.description;
-    quotePriceGuide.textContent = service.priceGuide;
+    quotePrice.textContent = service.price;
+    quotePriceGuide.textContent = service.priceDetails;
     document.title = `Devis — ${service.name} | K-TECH`;
 
     function updateQuoteMessage() {
       const details = quoteDetails.value.trim();
-      const message = `${service.message}\n\nAperçu du service : ${service.description}${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci.`;
+      const message = `${service.message}\n\nDevis K-TECH\nPrestation : ${service.name}\nTarif : ${service.price}\n${service.priceDetails}\n\nAperçu : ${service.description}${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci de confirmer les modalités avant l’intervention.`;
       quoteMessage.value = message;
       whatsappLink.href = `${whatsappShareUrl}${encodeURIComponent(message)}`;
       whatsappLink.setAttribute("aria-disabled", "false");
@@ -83,10 +147,10 @@ if (quoteContent) {
     copyButton.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(quoteMessage.value);
-        sendStatus.textContent = "Message copié. Le bouton WhatsApp ouvrira aussi le partage avec ce texte prêt : choisissez K-TECH comme destinataire.";
+        sendStatus.textContent = "Message copié. Le bouton WhatsApp ouvrira aussi le partage avec ce tarif prêt : choisissez K-TECH comme destinataire.";
       } catch (error) {
         quoteMessage.select();
-        sendStatus.textContent = "Copie automatique impossible. Le texte est sélectionné : vous pouvez le copier manuellement ou ouvrir WhatsApp avec le message prêt.";
+        sendStatus.textContent = "Copie automatique impossible. Le texte est sélectionné : vous pouvez le copier manuellement ou ouvrir WhatsApp avec le devis prêt.";
       }
     });
     updateQuoteMessage();

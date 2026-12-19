@@ -23,8 +23,8 @@ const knowledgeBase = [
   {
     priority: 1,
     terms: ["service", "services", "prestation", "prestations", "propose", "offre", "activité", "expertise"],
-    answer: "K-TECH propose deux grandes catégories de services :\n• Web : sites vitrines et pages professionnelles, sites pour commerces, affichage mobile, contact WhatsApp, itinéraire Google Maps et mise à jour.\n• Informatique : installation de Windows, Office et logiciels, optimisation de PC, antivirus, maintenance, dépannage, déblocage de téléphone et assistance à domicile.\nLa page Tarifs présente les repères de prix publiés au Togo ; le devis exact K-TECH est confirmé selon votre besoin.",
-    actions: [{ href: "services.html", label: "Voir le catalogue" }, { href: "tarifs.html", label: "Voir les repères de prix" }, ...contactActions]
+    answer: "K-TECH propose deux grandes catégories de services :\n• Web : sites vitrines et pages professionnelles, sites pour commerces, affichage mobile, contact WhatsApp, itinéraire Google Maps et mise à jour.\n• Informatique : installation de Windows, Office et logiciels, optimisation de PC, antivirus, maintenance, dépannage, déblocage de téléphone et assistance à domicile.\nLes tarifs confirmés par K-TECH sont affichés sur la page Tarifs. Les prestations sans prix confirmé restent sur devis.",
+    actions: [{ href: "services.html", label: "Voir le catalogue" }, { href: "tarifs.html", label: "Voir les tarifs K-TECH" }, ...contactActions]
   },
   {
     priority: 3,
@@ -53,7 +53,7 @@ const knowledgeBase = [
   {
     priority: 4,
     terms: ["windows", "windows 7", "windows 8", "windows 10", "windows 11", "installer windows"],
-    answer: "L’offre K-TECH mentionne l’installation de Windows 7, 8, 10 et 11. La version possible dépend de la compatibilité de l’ordinateur et de la licence disponible ; à confirmer avant l’intervention.",
+    answer: "K-TECH propose l’installation de Windows 7, 10 ou 11 au tarif de 5 000 F CFA. La compatibilité de l’ordinateur doit être vérifiée et le coût d’une licence Windows valide est en supplément.",
     actions: contactActions
   },
   {
@@ -71,7 +71,7 @@ const knowledgeBase = [
   {
     priority: 4,
     terms: ["pc lent", "ordinateur lent", "ordinateur est lent", "mon ordinateur est lent", "ordinateur rame", "ordinateur ralenti", "lent", "lente", "nettoyage pc", "optimiser", "optimisation"],
-    answer: "Le nettoyage et l’optimisation des ordinateurs lents font partie du catalogue, avec la maintenance informatique. La cause ne peut être déterminée sans examiner l’appareil ; décrivez les symptômes à Kevin.",
+    answer: "Les tarifs PC communiqués par K-TECH sont : diagnostic 2 000 F CFA, nettoyage physique 5 000 F CFA, nettoyage et optimisation 3 000 F CFA, Pack Entretien PC 7 000 F CFA, et maintenance complète dès 8 000 F CFA. Le contenu du pack et des interventions « dès » est à confirmer.",
     actions: contactActions
   },
   {
@@ -101,50 +101,50 @@ const knowledgeBase = [
   {
     priority: 11,
     terms: ["prix site vitrine", "prix d un site vitrine", "tarif site vitrine", "combien coute un site vitrine", "cout site vitrine", "cout d un site vitrine"],
-    answer: "Repère publié au Togo : 150 000 à 250 000 FCFA pour un site vitrine de 1 à 5 pages avec affichage mobile, formulaire de contact et SEO de base. C’est un prix de marché publié, pas un tarif K-TECH ; le périmètre et le contenu font varier le devis.",
-    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+    answer: "Les tarifs K-TECH communiqués pour un site vitrine sont : dès 60 000 F CFA pour une page et dès 100 000 F CFA pour un site multipage. Ce sont des prix de départ ; le contenu et les fonctionnalités définissent le devis précis.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs K-TECH" }, ...contactActions]
   },
   {
     priority: 12,
     terms: ["prix boutique en ligne", "prix d une boutique en ligne", "tarif boutique en ligne", "tarif d une boutique en ligne", "prix ecommerce", "prix e-commerce", "tarif ecommerce", "prix site commerce", "prix site restaurant", "prix site boutique", "combien coute une boutique", "combien coute une boutique en ligne", "combien coute un site ecommerce"],
-    answer: "Pour un simple site de présentation, le repère d’un site vitrine publié au Togo est de 150 000 à 250 000 FCFA. Pour l’e-commerce, les prix publiés diffèrent selon l’offre : 250 000 à 500 000 FCFA chez Genius Technologie ; chez TPG Technologies, une boutique simple commence à 400 000 FCFA et l’offre professionnelle est annoncée entre 900 000 et 2 800 000 FCFA. Ce sont des repères externes, pas les tarifs K-TECH.",
-    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+    answer: "K-TECH n’a pas communiqué de tarif fixe pour les sites de boutique, restaurant ou salon. Le prix est sur devis, selon le contenu et les fonctions souhaitées. Les prix de départ des sites vitrines simples sont dès 60 000 F CFA pour une page et dès 100 000 F CFA pour un site multipage.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs K-TECH" }, ...contactActions]
   },
   {
     priority: 11,
     terms: ["prix site mobile", "prix d un site mobile", "tarif site mobile", "prix responsive", "prix whatsapp site", "prix google maps site", "tarif integration whatsapp"],
-    answer: "L’affichage mobile est inclus dans le repère publié de 150 000 à 250 000 FCFA pour un site vitrine. Je n’ai pas trouvé de prix public local fiable pour ajouter WhatsApp ou Google Maps : ces options doivent être chiffrées selon le projet.",
-    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+    answer: "Le tarif des intégrations ou changements pour mobile, WhatsApp et Google Maps n’a pas été communiqué séparément par K-TECH. Décrivez les options souhaitées pour obtenir un devis.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs K-TECH" }, ...contactActions]
   },
   {
     priority: 11,
     terms: ["prix installation windows", "prix installation de windows", "tarif installation windows", "combien coute installation windows", "combien coute l installation de windows", "combien coute windows", "prix installation office", "tarif installation logiciel", "prix windows office"],
-    answer: "Je n’ai pas trouvé de prix local public vérifiable pour la main-d’œuvre d’installation de Windows, Office ou d’un logiciel. Le devis dépend de l’ordinateur et de l’intervention ; une licence valide, si nécessaire, est à prévoir séparément.",
-    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+    answer: "L’installation de Windows 7, 10 ou 11 coûte 5 000 F CFA. Une licence Windows valide est en supplément. L’installation d’Office et des autres logiciels est sur devis ; une licence valide, si nécessaire, est à confirmer séparément.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs K-TECH" }, ...contactActions]
   },
   {
     priority: 11,
     terms: ["prix depannage pc", "prix de depannage pc", "tarif depannage pc", "combien coute depannage pc", "prix maintenance pc", "prix reparation ordinateur", "prix de reparation ordinateur", "tarif reparation ordinateur", "combien coute la reparation ordinateur", "combien coute la reparation de mon ordinateur", "prix antivirus", "prix nettoyage pc"],
-    answer: "Une annonce de réparateur à Lomé indique « prix sur demande » et mentionne un diagnostic et un devis gratuits, mais ne publie pas le prix de réparation. Le tarif K-TECH doit être confirmé après avoir précisé le problème et les pièces éventuelles.",
-    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+    answer: "Les tarifs PC communiqués par K-TECH sont : diagnostic 2 000 F CFA, nettoyage physique 5 000 F CFA, nettoyage et optimisation 3 000 F CFA, Pack Entretien PC 7 000 F CFA et maintenance complète dès 8 000 F CFA. Le détail du pack et de l’intervention est à confirmer.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs K-TECH" }, ...contactActions]
   },
   {
     priority: 11,
     terms: ["prix assistance domicile", "prix assistance a domicile", "prix de l assistance a domicile", "tarif assistance domicile", "tarif assistance a domicile", "prix depannage domicile", "prix depannage a domicile", "prix debloquer telephone", "prix deblocage telephone", "prix deblocage du telephone", "combien coute debloquer telephone", "tarif debloquer telephone"],
-    answer: "Je n’ai pas trouvé de tarif public local vérifiable pour l’assistance à domicile ou le déblocage de téléphone. Le devis dépend du modèle, du problème et du lieu d’intervention.",
-    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+    answer: "Le déblocage de téléphone est proposé dès 5 000 F CFA ; le prix exact dépend du modèle et du type de verrouillage. L’assistance à domicile est sur devis, avec le déplacement et la disponibilité à confirmer.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs K-TECH" }, ...contactActions]
   },
   {
     priority: 7,
     terms: ["comment obtenir un devis", "demander un devis", "devis personnalise", "preparer un devis", "devis"],
-    answer: "Choisissez votre service dans le catalogue puis cliquez sur « Demander un devis » : le message WhatsApp sera préparé avec l’aperçu correspondant. La page Tarifs présente des repères externes, pas les prix officiels de K-TECH. Kevin confirmera le montant après avoir précisé votre besoin.",
-    actions: [{ href: "services.html", label: "Choisir un service" }, { href: "tarifs.html", label: "Voir les repères de prix" }, ...contactActions]
+    answer: "Choisissez une prestation dans le catalogue des tarifs et cliquez sur « Faire mon devis ». Le message WhatsApp inclura l’aperçu du service, le tarif K-TECH connu et les précisions que vous ajoutez. Les prix « dès » ou « sur devis » seront confirmés avec Kevin.",
+    actions: [{ href: "tarifs.html", label: "Choisir une prestation et faire un devis" }, ...contactActions]
   },
   {
     priority: 8,
     terms: ["prix", "tarif", "tarifs", "coût", "combien", "paiement", "payer"],
-    answer: "Repères de marché publiés au Togo : un site vitrine coûte 150 000 à 250 000 FCFA. Pour l’e-commerce, les prix publiés vont de 250 000 à 500 000 FCFA chez un prestataire et de 400 000 FCFA au départ jusqu’à 2 800 000 FCFA chez un autre, selon la formule. Pour l’installation Windows/Office, l’assistance et la réparation PC, les sources consultées ne donnent pas de tarif local fiable pour la main-d’œuvre. Ces repères ne sont pas les prix officiels de K-TECH.",
-    actions: [{ href: "tarifs.html", label: "Voir tous les tarifs et sources" }, ...contactActions]
+    answer: "Tarifs K-TECH communiqués : site vitrine simple 1 page dès 60 000 F CFA, multipage dès 100 000 F CFA ; Windows 7/10/11 à 5 000 F CFA (licence en supplément) ; diagnostic 2 000 F CFA ; déblocage téléphone dès 5 000 F CFA ; maintenance complète PC dès 8 000 F CFA ; nettoyage physique PC 5 000 F CFA ; optimisation PC 3 000 F CFA ; Pack Entretien PC 7 000 F CFA. Les autres prestations sont sur devis. Les prix « dès » et le périmètre des forfaits sont à confirmer.",
+    actions: [{ href: "tarifs.html", label: "Voir les 13 tarifs K-TECH" }, ...contactActions]
   },
   {
     priority: 5,

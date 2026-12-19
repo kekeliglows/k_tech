@@ -177,6 +177,7 @@ h1, h2, h3, p { margin-top: 0; }
 .product-purchase { display: flex; min-height: 59px; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; border-top: 1px solid var(--line); }
 .product-price { display: flex; flex-direction: column; gap: 4px; color: #8491a4; font-size: 8px; }
 .product-price strong { color: var(--ink); font-size: 11px; font-weight: 650; }
+.product-price small { color: #8491a4; font-size: 7px; line-height: 1.5; }
 .quote-link { display: inline-flex; min-height: 33px; align-items: center; justify-content: center; gap: 7px; padding: 0 10px; border: 1px solid rgba(103,238,81,.42); border-radius: 3px; color: var(--green); font-size: 9px; font-weight: 700; white-space: nowrap; transition: background .2s ease, color .2s ease; }
 .quote-link:hover { background: var(--green); color: #071226; }
 .quote-link span { font-size: 11px; }
@@ -305,7 +306,9 @@ h1, h2, h3, p { margin-top: 0; }
 .quote-overview .eyebrow { margin: 28px 0 12px; }
 .quote-overview h2 { margin: 0 0 13px; font-size: clamp(24px, 3vw, 35px); line-height: 1.15; letter-spacing: -.045em; }
 .quote-description { margin: 0; color: #b2bdcc; font-size: 11px; line-height: 1.85; }
-.quote-price-guide { margin-top: 16px; padding: 13px; border-left: 2px solid var(--green); background: rgba(103,238,81,.06); color: #c3ceda; font-size: 10px; line-height: 1.75; }
+.quote-overview .quote-price-label { margin: 19px 0 6px; font-size: 9px; }
+.quote-price { margin: 0; color: var(--green); font-size: 24px; font-weight: 750; line-height: 1.25; letter-spacing: -.03em; }
+.quote-price-guide { margin-top: 10px; padding: 13px; border-left: 2px solid var(--green); background: rgba(103,238,81,.06); color: #c3ceda; font-size: 10px; line-height: 1.75; }
 .quote-overview > .quote-direct-link { width: fit-content; margin-top: 10px; }
 .quote-overview-rule { height: 1px; margin: 22px 0 14px; background: var(--line); }
 .quote-overview-note { margin: 0 0 22px; color: #8491a4; font-size: 9px; line-height: 1.7; }
