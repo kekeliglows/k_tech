@@ -9,6 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="faq.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -20,6 +21,7 @@
       <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
         <a href="index.html">Accueil</a>
         <a href="services.html" aria-current="page">Services</a>
+        <a href="tarifs.html">Tarifs</a>
         <a href="apropos.html">À propos</a>
         <a href="faq.html">Assistant FAQ</a>
         <a class="nav-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
@@ -31,7 +33,7 @@
         <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
         <p class="eyebrow"><span class="status-dot"></span> Le catalogue K-TECH</p>
         <h1>Choisissez le service<br><span>qu’il vous faut.</span></h1>
-        <p class="page-lead">Création web ou assistance informatique : découvrez les solutions disponibles et demandez un devis personnalisé en un clic.</p>
+        <p class="page-lead">Création web ou assistance informatique : découvrez les solutions disponibles, consultez les <a class="text-link" href="tarifs.html">repères de prix au Togo</a> et demandez un devis personnalisé.</p>
       </section>
 
       <section class="services section-wrap" id="services">
@@ -64,7 +66,7 @@
               <h3>Site vitrine professionnel</h3>
               <p>Présentez votre entreprise, vos services et vos coordonnées avec un site clair et moderne.</p>
               <div class="product-tags"><span>Site vitrine</span><span>Sur mesure</span></div>
-              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="devis.html?service=site-vitrine">Demander un devis <span aria-hidden="true">↗</span></a></div>
+              <div class="product-purchase"><span class="product-price">Repère marché<strong>150–250 k FCFA</strong></span><a class="quote-link" href="devis.html?service=site-vitrine">Demander un devis <span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
 
@@ -79,7 +81,7 @@
               <h3>Boutique, restaurant & salon</h3>
               <p>Une page adaptée à votre commerce pour mettre en valeur vos produits, votre menu ou vos prestations.</p>
               <div class="product-tags"><span>Commerce</span><span>Restaurant</span></div>
-              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="devis.html?service=site-commerce">Demander un devis <span aria-hidden="true">↗</span></a></div>
+              <div class="product-purchase"><span class="product-price">Site de présentation<strong>150–250 k FCFA*</strong></span><a class="quote-link" href="devis.html?service=site-commerce">Demander un devis <span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
 
@@ -94,7 +96,7 @@
               <h3>Web adapté au mobile</h3>
               <p>Un site rapide sur téléphone, avec contact WhatsApp, itinéraire Google Maps et mise à jour possible.</p>
               <div class="product-tags"><span>Mobile</span><span>WhatsApp</span><span>Google Maps</span></div>
-              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="devis.html?service=site-mobile">Demander un devis <span aria-hidden="true">↗</span></a></div>
+              <div class="product-purchase"><span class="product-price">Site mobile<strong>150–250 k FCFA*</strong></span><a class="quote-link" href="devis.html?service=site-mobile">Demander un devis <span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
 
@@ -109,7 +111,7 @@
               <h3>Windows & Microsoft Office</h3>
               <p>Installation et configuration de Windows, Office, Word, Excel, PowerPoint et de vos logiciels.</p>
               <div class="product-tags"><span>Windows</span><span>Office</span></div>
-              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="devis.html?service=windows-office">Demander un devis <span aria-hidden="true">↗</span></a></div>
+              <div class="product-purchase"><span class="product-price">Tarif K-TECH<strong>Sur devis</strong></span><a class="quote-link" href="devis.html?service=windows-office">Demander un devis <span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
 
@@ -124,7 +126,7 @@
               <h3>Entretien & sécurité du PC</h3>
               <p>Nettoyage des ordinateurs lents, installation d’antivirus, mises à jour et maintenance.</p>
               <div class="product-tags"><span>Optimisation</span><span>Antivirus</span></div>
-              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="devis.html?service=maintenance-pc">Demander un devis <span aria-hidden="true">↗</span></a></div>
+              <div class="product-purchase"><span class="product-price">Tarif K-TECH<strong>Sur devis</strong></span><a class="quote-link" href="devis.html?service=maintenance-pc">Demander un devis <span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
 
@@ -139,10 +141,11 @@
               <h3>Dépannage & assistance à domicile</h3>
               <p>Un accompagnement informatique de proximité, y compris pour le déblocage de téléphone.</p>
               <div class="product-tags"><span>À domicile</span><span>Téléphone</span></div>
-              <div class="product-purchase"><span class="product-price">Tarif<strong>Sur devis</strong></span><a class="quote-link" href="devis.html?service=assistance">Demander un devis <span aria-hidden="true">↗</span></a></div>
+              <div class="product-purchase"><span class="product-price">Tarif K-TECH<strong>Sur devis</strong></span><a class="quote-link" href="devis.html?service=assistance">Demander un devis <span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
         </div>
+        <p class="quote-send-note">* Repères de marché, non contractuels et non équivalents aux tarifs K-TECH. Les vraies boutiques e-commerce ont des fonctions supplémentaires : les offres publiées varient de 250 000 à 2 800 000 FCFA selon le prestataire et le périmètre. <a class="text-link" href="tarifs.html">Voir le détail et les sources</a>.</p>
         <p class="catalog-empty" id="catalog-empty" hidden>Aucun service ne correspond à votre recherche. Essayez un autre mot-clé.</p>
         <div class="service-note"><strong>Vous hésitez ?</strong><span>Décrivez votre besoin, K-TECH vous orientera vers la solution adaptée.</span><a href="contact.html">Parler de mon projet <span aria-hidden="true">→</span></a></div>
       </section>
@@ -151,7 +154,7 @@
     <footer class="site-footer">
       <a class="footer-brand" href="index.html">K<span>-</span>TECH</a>
       <p>Création web & assistance informatique</p>
-      <nav class="footer-nav" aria-label="Liens de pied de page"><a href="services.html">Services</a><a href="apropos.html">À propos</a><a href="faq.html">FAQ</a></nav>
+      <nav class="footer-nav" aria-label="Liens de pied de page"><a href="services.html">Services</a><a href="tarifs.html">Tarifs</a><a href="apropos.html">À propos</a><a href="faq.html">FAQ</a></nav>
       <a href="contact.html">Contact ↑</a>
       <span class="copyright">© <span id="current-year">2026</span> N'DJA BAHAM KEVIN</span>
     </footer>

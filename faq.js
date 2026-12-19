@@ -1,8 +1,3 @@
-const assistantForm = document.querySelector("#assistant-form");
-const assistantInput = document.querySelector("#assistant-input");
-const chatMessages = document.querySelector("#chat-messages");
-const quickQuestions = document.querySelector(".quick-questions");
-
 const whatsappUrl = "https://wa.me/message/5INQ64EBCUZRP1";
 const contactActions = [
   { href: whatsappUrl, label: "Écrire sur WhatsApp", external: true },
@@ -28,8 +23,8 @@ const knowledgeBase = [
   {
     priority: 1,
     terms: ["service", "services", "prestation", "prestations", "propose", "offre", "activité", "expertise"],
-    answer: "K-TECH propose deux grandes catégories de services :\n• Web : sites vitrines et pages professionnelles, sites pour commerces, affichage mobile, contact WhatsApp, itinéraire Google Maps et mise à jour.\n• Informatique : installation de Windows, Office et logiciels, optimisation de PC, antivirus, maintenance, dépannage, déblocage de téléphone et assistance à domicile.\nLes prestations et tarifs sont précisés après échange.",
-    actions: [{ href: "services.html", label: "Voir le catalogue" }, ...contactActions]
+    answer: "K-TECH propose deux grandes catégories de services :\n• Web : sites vitrines et pages professionnelles, sites pour commerces, affichage mobile, contact WhatsApp, itinéraire Google Maps et mise à jour.\n• Informatique : installation de Windows, Office et logiciels, optimisation de PC, antivirus, maintenance, dépannage, déblocage de téléphone et assistance à domicile.\nLa page Tarifs présente les repères de prix publiés au Togo ; le devis exact K-TECH est confirmé selon votre besoin.",
+    actions: [{ href: "services.html", label: "Voir le catalogue" }, { href: "tarifs.html", label: "Voir les repères de prix" }, ...contactActions]
   },
   {
     priority: 3,
@@ -104,10 +99,52 @@ const knowledgeBase = [
     actions: contactActions
   },
   {
+    priority: 11,
+    terms: ["prix site vitrine", "prix d un site vitrine", "tarif site vitrine", "combien coute un site vitrine", "cout site vitrine", "cout d un site vitrine"],
+    answer: "Repère publié au Togo : 150 000 à 250 000 FCFA pour un site vitrine de 1 à 5 pages avec affichage mobile, formulaire de contact et SEO de base. C’est un prix de marché publié, pas un tarif K-TECH ; le périmètre et le contenu font varier le devis.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+  },
+  {
+    priority: 12,
+    terms: ["prix boutique en ligne", "prix d une boutique en ligne", "tarif boutique en ligne", "tarif d une boutique en ligne", "prix ecommerce", "prix e-commerce", "tarif ecommerce", "prix site commerce", "prix site restaurant", "prix site boutique", "combien coute une boutique", "combien coute une boutique en ligne", "combien coute un site ecommerce"],
+    answer: "Pour un simple site de présentation, le repère d’un site vitrine publié au Togo est de 150 000 à 250 000 FCFA. Pour l’e-commerce, les prix publiés diffèrent selon l’offre : 250 000 à 500 000 FCFA chez Genius Technologie ; chez TPG Technologies, une boutique simple commence à 400 000 FCFA et l’offre professionnelle est annoncée entre 900 000 et 2 800 000 FCFA. Ce sont des repères externes, pas les tarifs K-TECH.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+  },
+  {
+    priority: 11,
+    terms: ["prix site mobile", "prix d un site mobile", "tarif site mobile", "prix responsive", "prix whatsapp site", "prix google maps site", "tarif integration whatsapp"],
+    answer: "L’affichage mobile est inclus dans le repère publié de 150 000 à 250 000 FCFA pour un site vitrine. Je n’ai pas trouvé de prix public local fiable pour ajouter WhatsApp ou Google Maps : ces options doivent être chiffrées selon le projet.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+  },
+  {
+    priority: 11,
+    terms: ["prix installation windows", "prix installation de windows", "tarif installation windows", "combien coute installation windows", "combien coute l installation de windows", "combien coute windows", "prix installation office", "tarif installation logiciel", "prix windows office"],
+    answer: "Je n’ai pas trouvé de prix local public vérifiable pour la main-d’œuvre d’installation de Windows, Office ou d’un logiciel. Le devis dépend de l’ordinateur et de l’intervention ; une licence valide, si nécessaire, est à prévoir séparément.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+  },
+  {
+    priority: 11,
+    terms: ["prix depannage pc", "prix de depannage pc", "tarif depannage pc", "combien coute depannage pc", "prix maintenance pc", "prix reparation ordinateur", "prix de reparation ordinateur", "tarif reparation ordinateur", "combien coute la reparation ordinateur", "combien coute la reparation de mon ordinateur", "prix antivirus", "prix nettoyage pc"],
+    answer: "Une annonce de réparateur à Lomé indique « prix sur demande » et mentionne un diagnostic et un devis gratuits, mais ne publie pas le prix de réparation. Le tarif K-TECH doit être confirmé après avoir précisé le problème et les pièces éventuelles.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+  },
+  {
+    priority: 11,
+    terms: ["prix assistance domicile", "prix assistance a domicile", "prix de l assistance a domicile", "tarif assistance domicile", "tarif assistance a domicile", "prix depannage domicile", "prix depannage a domicile", "prix debloquer telephone", "prix deblocage telephone", "prix deblocage du telephone", "combien coute debloquer telephone", "tarif debloquer telephone"],
+    answer: "Je n’ai pas trouvé de tarif public local vérifiable pour l’assistance à domicile ou le déblocage de téléphone. Le devis dépend du modèle, du problème et du lieu d’intervention.",
+    actions: [{ href: "tarifs.html", label: "Voir les tarifs et les sources" }, ...contactActions]
+  },
+  {
+    priority: 7,
+    terms: ["comment obtenir un devis", "demander un devis", "devis personnalise", "preparer un devis", "devis"],
+    answer: "Choisissez votre service dans le catalogue puis cliquez sur « Demander un devis » : le message WhatsApp sera préparé avec l’aperçu correspondant. La page Tarifs présente des repères externes, pas les prix officiels de K-TECH. Kevin confirmera le montant après avoir précisé votre besoin.",
+    actions: [{ href: "services.html", label: "Choisir un service" }, { href: "tarifs.html", label: "Voir les repères de prix" }, ...contactActions]
+  },
+  {
     priority: 8,
-    terms: ["prix", "tarif", "tarifs", "coût", "combien", "paiement", "payer", "devis", "gratuit"],
-    answer: "Les tarifs ne sont pas publiés : les services sont proposés sur devis, selon votre besoin. Aucun montant ni mode de paiement n’est indiqué sur le site. Décrivez votre demande à Kevin pour obtenir une réponse personnalisée.",
-    actions: contactActions
+    terms: ["prix", "tarif", "tarifs", "coût", "combien", "paiement", "payer"],
+    answer: "Repères de marché publiés au Togo : un site vitrine coûte 150 000 à 250 000 FCFA. Pour l’e-commerce, les prix publiés vont de 250 000 à 500 000 FCFA chez un prestataire et de 400 000 FCFA au départ jusqu’à 2 800 000 FCFA chez un autre, selon la formule. Pour l’installation Windows/Office, l’assistance et la réparation PC, les sources consultées ne donnent pas de tarif local fiable pour la main-d’œuvre. Ces repères ne sont pas les prix officiels de K-TECH.",
+    actions: [{ href: "tarifs.html", label: "Voir tous les tarifs et sources" }, ...contactActions]
   },
   {
     priority: 5,
@@ -163,7 +200,7 @@ function findAnswer(question) {
   };
 }
 
-function addMessage(text, sender, actions = []) {
+function addMessage(chatMessages, text, sender, actions = []) {
   const message = document.createElement("article");
   message.className = `chat-message is-${sender}`;
 
@@ -196,15 +233,22 @@ function addMessage(text, sender, actions = []) {
   chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
-if (assistantForm && assistantInput && chatMessages && quickQuestions) {
+function initializeChat(container) {
+  const assistantForm = container.querySelector(".assistant-form");
+  const assistantInput = assistantForm?.querySelector("input");
+  const chatMessages = container.querySelector(".chat-messages");
+  const quickQuestions = container.querySelector(".quick-questions");
+
+  if (!assistantForm || !assistantInput || !chatMessages || !quickQuestions) return;
+
   assistantForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const question = assistantInput.value.trim();
     if (!question) return;
 
-    addMessage(question, "user");
+    addMessage(chatMessages, question, "user");
     const response = findAnswer(question);
-    addMessage(response.answer, "assistant", response.actions);
+    addMessage(chatMessages, response.answer, "assistant", response.actions);
     assistantInput.value = "";
     assistantInput.focus();
   });
@@ -216,3 +260,68 @@ if (assistantForm && assistantInput && chatMessages && quickQuestions) {
     assistantForm.requestSubmit();
   });
 }
+
+document.querySelectorAll(".assistant-panel").forEach(initializeChat);
+
+const widgetMarkup = `
+  <aside class="chat-widget" aria-label="Assistant K-TECH">
+    <section class="chat-widget-panel assistant-panel" id="chat-widget-panel" aria-label="Conversation avec l’assistant K-TECH" hidden>
+      <div class="assistant-topline">
+        <div class="assistant-avatar" aria-hidden="true">K</div>
+        <div><h2>Assistant K-TECH</h2><p><span class="status-dot"></span> Disponible · Guide intégré</p></div>
+        <span class="assistant-local-badge">LOCAL</span>
+        <button class="chat-widget-close" type="button" aria-label="Fermer le chatbot">×</button>
+      </div>
+      <div class="chat-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation avec l’assistant">
+        <article class="chat-message is-assistant"><span class="chat-speaker">K-TECH</span><p>Bonjour ! Je peux vous renseigner sur les services web et informatiques de K-TECH, les devis et les contacts. Que souhaitez-vous savoir ?</p></article>
+      </div>
+      <div class="quick-questions" aria-label="Questions suggérées">
+        <button type="button" data-question="Quels services proposes-tu ?">Quels services proposes-tu ?</button>
+        <button type="button" data-question="Comment obtenir un devis ?">Comment obtenir un devis ?</button>
+        <button type="button" data-question="Quel est le contact WhatsApp ?">Contact WhatsApp ?</button>
+      </div>
+      <form class="assistant-form">
+        <label class="visually-hidden" for="chat-widget-input">Votre question</label>
+        <input id="chat-widget-input" name="question" type="text" maxlength="400" placeholder="Écrivez votre question…" autocomplete="off" required>
+        <button type="submit" aria-label="Envoyer la question">Envoyer <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="assistant-disclaimer">Assistant FAQ local : vos questions ne sont pas envoyées à un service externe.</p>
+    </section>
+    <button class="chat-widget-toggle" type="button" aria-expanded="false" aria-controls="chat-widget-panel" aria-label="Ouvrir le chatbot K-TECH">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.7-3.1A7.5 7.5 0 1 1 20 11.5Z" /></svg>
+      <span class="chat-widget-hint">Une question ?</span>
+    </button>
+  </aside>`;
+
+document.body.insertAdjacentHTML("beforeend", widgetMarkup);
+
+const chatWidget = document.querySelector(".chat-widget");
+const widgetPanel = chatWidget.querySelector(".chat-widget-panel");
+const widgetToggle = chatWidget.querySelector(".chat-widget-toggle");
+const widgetClose = chatWidget.querySelector(".chat-widget-close");
+const widgetInput = chatWidget.querySelector(".assistant-form input");
+
+initializeChat(widgetPanel);
+
+function setWidgetOpen(isOpen) {
+  widgetPanel.hidden = !isOpen;
+  widgetToggle.setAttribute("aria-expanded", String(isOpen));
+  widgetToggle.setAttribute("aria-label", isOpen ? "Fermer le chatbot K-TECH" : "Ouvrir le chatbot K-TECH");
+  if (isOpen) widgetInput.focus();
+}
+
+widgetToggle.addEventListener("click", () => {
+  setWidgetOpen(widgetPanel.hidden);
+});
+
+widgetClose.addEventListener("click", () => {
+  setWidgetOpen(false);
+  widgetToggle.focus();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !widgetPanel.hidden) {
+    setWidgetOpen(false);
+    widgetToggle.focus();
+  }
+});
