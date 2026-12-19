@@ -1,4 +1,5 @@
 const quoteContent = document.querySelector("#quote-content");
+const whatsappUrl = "https://wa.me/message/5INQ64EBCUZRP1";
 
 if (quoteContent) {
   const serviceCatalog = {
@@ -63,7 +64,7 @@ if (quoteContent) {
       const details = quoteDetails.value.trim();
       const message = `${service.message}${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci.`;
       quoteMessage.value = message;
-      whatsappLink.href = `https://wa.me/22993326388?text=${encodeURIComponent(message)}`;
+      whatsappLink.href = `${whatsappUrl}?text=${encodeURIComponent(message)}`;
     }
 
     quoteDetails.addEventListener("input", updateQuoteMessage);
