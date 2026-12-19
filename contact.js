@@ -7,7 +7,7 @@ if (messageBuilder) {
   const prepareLink = messageBuilder.querySelector("#prepare-whatsapp");
   const copyButton = messageBuilder.querySelector("#copy-whatsapp-message");
   const status = messageBuilder.querySelector("#message-builder-status");
-  const whatsappUrl = "https://wa.me/message/5INQ64EBCUZRP1";
+  const whatsappShareUrl = "https://wa.me/?text=";
 
   const serviceLabels = {
     "site-vitrine": "la création d’un site vitrine",
@@ -45,17 +45,10 @@ if (messageBuilder) {
     prepareLink.setAttribute("tabindex", "-1");
   }
 
-  function enableWhatsAppLink() {
-    prepareLink.href = whatsappUrl;
-    prepareLink.setAttribute("aria-disabled", "false");
-    prepareLink.removeAttribute("tabindex");
-  }
-
   function updateMessagePreview() {
-    const service = serviceLabels[serviceSelect.value];
-    const details = detailsInput.value.trim();
+    const message = getPreparedMessage();
 
-    if (!service) {
+    if (!message) {
       disableWhatsAppLink();
       copyButton.disabled = true;
       messagePreview.value = "Choisissez un service pour préparer votre message.";
@@ -64,8 +57,11 @@ if (messageBuilder) {
 
     disableWhatsAppLink();
     copyButton.disabled = false;
-    messagePreview.value = getPreparedMessage();
-    status.textContent = "1. Copiez le message. 2. Ouvrez WhatsApp, collez-le dans la conversation, puis envoyez-le. Le lien court ne préremplit pas le texte.";
+    messagePreview.value = message;
+    prepareLink.href = `${whatsappShareUrl}${encodeURIComponent(message)}`;
+    prepareLink.setAttribute("aria-disabled", "false");
+    prepareLink.removeAttribute("tabindex");
+    status.textContent = "WhatsApp s’ouvrira avec le message prêt. Choisissez la conversation K-TECH, vérifiez le texte, puis envoyez-le.";
   }
 
   messageBuilder.addEventListener("input", updateMessagePreview);
@@ -73,12 +69,10 @@ if (messageBuilder) {
   copyButton.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(messagePreview.value);
-      enableWhatsAppLink();
-      status.textContent = "Message copié. Cliquez sur « 2. Ouvrir WhatsApp », collez le message dans la conversation, puis envoyez-le.";
+      status.textContent = "Message copié. Le bouton WhatsApp ouvrira aussi le partage avec ce texte prêt : choisissez K-TECH comme destinataire.";
     } catch (error) {
       messagePreview.select();
-      enableWhatsAppLink();
-      status.textContent = "Copie automatique impossible. Copiez manuellement le message sélectionné, puis ouvrez WhatsApp et collez-le dans la conversation.";
+      status.textContent = "Copie automatique impossible. Le texte est sélectionné : vous pouvez le copier manuellement ou ouvrir WhatsApp avec le message prêt.";
     }
   });
 }

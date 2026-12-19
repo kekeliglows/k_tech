@@ -320,6 +320,8 @@ h1, h2, h3, p { margin-top: 0; }
 .quote-whatsapp { margin-top: 4px; }
 .quote-whatsapp[aria-disabled="true"] { border-color: var(--line); background: #253247; color: #8491a4; cursor: not-allowed; pointer-events: none; }
 .quote-send-note { margin: 0; color: #8491a4; font-size: 9px; line-height: 1.7; }
+.quote-direct-link { margin-top: 2px; color: #aab6c6; font-size: 9px; }
+.quote-direct-link:hover { color: var(--green); }
 .quote-error { padding-top: 20px; padding-bottom: 90px; }
 .quote-error h2 { max-width: 580px; font-size: clamp(30px, 4vw, 42px); letter-spacing: -.045em; }
 .quote-error > p:not(.eyebrow) { max-width: 540px; color: var(--muted); font-size: 11px; line-height: 1.8; }

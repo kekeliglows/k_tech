@@ -1,5 +1,5 @@
 const quoteContent = document.querySelector("#quote-content");
-const whatsappUrl = "https://wa.me/message/5INQ64EBCUZRP1";
+const whatsappShareUrl = "https://wa.me/?text=";
 
 if (quoteContent) {
   const serviceCatalog = {
@@ -66,25 +66,19 @@ if (quoteContent) {
       const details = quoteDetails.value.trim();
       const message = `${service.message}\n\nAperçu du service : ${service.description}${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci.`;
       quoteMessage.value = message;
-      whatsappLink.removeAttribute("href");
-      whatsappLink.setAttribute("aria-disabled", "true");
-      whatsappLink.setAttribute("tabindex", "-1");
+      whatsappLink.href = `${whatsappShareUrl}${encodeURIComponent(message)}`;
+      whatsappLink.setAttribute("aria-disabled", "false");
+      whatsappLink.removeAttribute("tabindex");
     }
 
     quoteDetails.addEventListener("input", updateQuoteMessage);
     copyButton.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(quoteMessage.value);
-        whatsappLink.href = whatsappUrl;
-        whatsappLink.setAttribute("aria-disabled", "false");
-        whatsappLink.removeAttribute("tabindex");
-        sendStatus.textContent = "Message copié. Cliquez sur « 2. Ouvrir WhatsApp », collez le message dans la conversation, puis envoyez-le.";
+        sendStatus.textContent = "Message copié. Le bouton WhatsApp ouvrira aussi le partage avec ce texte prêt : choisissez K-TECH comme destinataire.";
       } catch (error) {
         quoteMessage.select();
-        whatsappLink.href = whatsappUrl;
-        whatsappLink.setAttribute("aria-disabled", "false");
-        whatsappLink.removeAttribute("tabindex");
-        sendStatus.textContent = "Copie automatique impossible. Copiez manuellement le message sélectionné, puis ouvrez WhatsApp et collez-le dans la conversation.";
+        sendStatus.textContent = "Copie automatique impossible. Le texte est sélectionné : vous pouvez le copier manuellement ou ouvrir WhatsApp avec le message prêt.";
       }
     });
     updateQuoteMessage();
