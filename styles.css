@@ -292,8 +292,8 @@ h1, h2, h3, p { margin-top: 0; }
 .message-builder-form textarea::placeholder { color: #8290a5; }
 .message-preview { width: 100%; min-height: 110px; margin: 3px 0 0; padding: 11px; border: 1px solid rgba(103,238,81,.28); border-left: 2px solid rgba(103,238,81,.5); border-radius: 3px; background: rgba(255,255,255,.025); color: #aab6c6; font: inherit; font-size: 10px; line-height: 1.7; overflow-wrap: anywhere; resize: vertical; }
 .message-builder-actions, .quote-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.message-builder-actions .button, .quote-actions .button { margin: 0; }
-.message-builder-actions button:disabled { border-color: var(--line); background: #253247; color: #8491a4; cursor: not-allowed; }
+.message-builder-actions .button, .quote-actions .button { margin: 0; gap: 9px; }
+.whatsapp-icon { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
 .message-builder-form .button[aria-disabled="true"] { border-color: var(--line); background: #253247; color: #8491a4; cursor: not-allowed; }
 .message-builder-note { margin: 0; color: #8491a4; font-size: 9px; line-height: 1.65; }
 .quote-page { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: stretch; gap: 18px; padding-top: 15px; padding-bottom: 95px; }

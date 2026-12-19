@@ -1,29 +1,32 @@
+(() => {
+  const serviceSelect = document.querySelector("#requested-service");
+  const detailsInput = document.querySelector("#request-details");
+  const messagePreview = document.querySelector("#message-preview");
+  const prepareLink = document.querySelector("#prepare-whatsapp");
+  const messageBuilder = document.querySelector("#message-builder");
+  const status = document.querySelector("#message-builder-status");
+  const whatsappContactUrl = "https://wa.me/message/5INQ64EBCUZRP1";
+
   const serviceLabels = {
-    "webshop": "Création ou refonte d'une boutique en ligne simple.",
-    "site-responsive": "Mise en ligne d'un site vitrine pour une entreprise ou une activité locale.",
-    "logo": "Création d'un logo ou d'une identité visuelle simple.",
-    "print": "Conception d'une carte de visite, d'un affichage ou d'un document imprimable.",
-    "photo": "Prestation photo pour une boutique, un restaurant, un salon ou ses prestations.",
-    "site-mobile": "Un site adapté au téléphone avec les options WhatsApp, Google Maps ou mise à jour à préciser.",
-    "windows-office": "Installation ou configuration de Windows, Microsoft Office ou d'un logiciel.",
-    "maintenance-pc": "Nettoyage, maintenance, mises à jour ou antivirus pour un ordinateur.",
-    "telephone": "Assistance ou déblocage de téléphone selon le modèle et la situation.",
-    "domicile": "Assistance informatique à domicile, selon la disponibilité et le besoin.",
-    "autre": "Une demande de service à préciser avec Kevin."
+    "site-vitrine": "la création d’un site vitrine",
+    "site-commerce": "la création d’un site pour une boutique, un restaurant ou un salon",
+    "site-mobile": "les options pour un site adapté au mobile, WhatsApp ou Google Maps",
+    "windows-office": "l’installation de Windows ou de Microsoft Office",
+    "maintenance-pc": "le diagnostic, l’entretien ou le dépannage de mon PC",
+    telephone: "l’assistance ou le déblocage de mon téléphone",
+    domicile: "une assistance informatique à domicile",
+    autre: "un autre service K-TECH"
   };
 
   const serviceDescriptions = {
-    "webshop": "Création ou refonte d'une boutique en ligne simple.",
-    "site-responsive": "Mise en ligne d'un site vitrine pour une entreprise ou une activité locale.",
-    "logo": "Création d'un logo ou d'une identité visuelle simple.",
-    "print": "Conception d'une carte de visite, d'un affichage ou d'un document imprimable.",
-    "photo": "Prestation photo pour une boutique, un restaurant, un salon ou ses prestations.",
-    "site-mobile": "Un site adapté au téléphone avec les options WhatsApp, Google Maps ou mise à jour à préciser.",
-    "windows-office": "Installation ou configuration de Windows, Microsoft Office ou d'un logiciel.",
-    "maintenance-pc": "Nettoyage, maintenance, mises à jour ou antivirus pour un ordinateur.",
-    "telephone": "Assistance ou déblocage de téléphone selon le modèle et la situation.",
-    "domicile": "Assistance informatique à domicile, selon la disponibilité et le besoin.",
-    "autre": "Une demande de service à préciser avec Kevin."
+    "site-vitrine": "Tarifs K-TECH : dès 60 000 F CFA pour une page et dès 100 000 F CFA pour un site multipage. Le contenu exact est à préciser.",
+    "site-commerce": "Prestation sur devis. Le tarif dépend du contenu et des fonctionnalités souhaitées.",
+    "site-mobile": "Prestation sur devis. Les options souhaitées sont à préciser.",
+    "windows-office": "Windows 7/10/11 : 5 000 F CFA, licence valide en supplément. Office et les autres logiciels : sur devis.",
+    "maintenance-pc": "Diagnostic : 2 000 F CFA ; nettoyage physique : 5 000 F CFA ; nettoyage et optimisation : 3 000 F CFA ; Pack Entretien PC : 7 000 F CFA ; maintenance complète : dès 8 000 F CFA. Précisez l’intervention souhaitée.",
+    telephone: "Déblocage téléphone dès 5 000 F CFA. Le tarif exact dépend du modèle et du type de verrouillage.",
+    domicile: "Prestation sur devis. La disponibilité et les frais de déplacement sont à confirmer.",
+    autre: "Tarif à confirmer selon le service demandé."
   };
 
   function getPreparedMessage() {
@@ -34,40 +37,44 @@
     return `Bonjour Kevin, je souhaite un renseignement et un devis pour ${service}.\n\nAperçu du service : ${serviceDescriptions[serviceSelect.value]}${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci.`;
   }
 
-  function disableWhatsAppLink() {
-    prepareLink.removeAttribute("href");
-    prepareLink.setAttribute("aria-disabled", "true");
-    prepareLink.setAttribute("tabindex", "-1");
-  }
-
   function updateMessagePreview() {
     const message = getPreparedMessage();
 
     if (!message) {
-      disableWhatsAppLink();
-      copyButton.disabled = true;
+      prepareLink.removeAttribute("href");
+      prepareLink.setAttribute("aria-disabled", "true");
+      prepareLink.setAttribute("tabindex", "-1");
       messagePreview.value = "Choisissez un service pour préparer votre message.";
+      status.textContent = "Choisissez un service pour commencer.";
       return;
     }
 
-    copyButton.disabled = false;
     messagePreview.value = message;
-    prepareLink.href = `${whatsappShareUrl}${encodeURIComponent(message)}`;
+    prepareLink.href = whatsappContactUrl;
     prepareLink.setAttribute("aria-disabled", "false");
     prepareLink.removeAttribute("tabindex");
-    status.textContent = "WhatsApp s'ouvrira avec le message prêt. Vérifiez le texte, puis envoyez-le.";
+    status.textContent = "Cliquez sur WhatsApp : la conversation K-TECH s’ouvrira et le message sera copié, prêt à coller.";
   }
 
   messageBuilder.addEventListener("input", updateMessagePreview);
   messageBuilder.addEventListener("change", updateMessagePreview);
-  copyButton.addEventListener("click", async () => {
+
+  prepareLink.addEventListener("click", async (event) => {
+    const message = getPreparedMessage();
+    if (!message) {
+      event.preventDefault();
+      status.textContent = "Choisissez un service avant d’ouvrir WhatsApp.";
+      return;
+    }
+
     try {
-      await navigator.clipboard.writeText(messagePreview.value);
-      status.textContent = "Message copié. Le bouton WhatsApp ouvrira aussi le partage avec ce texte prêt : choisissez K-TECH comme destinataire.";
+      await navigator.clipboard.writeText(message);
+      status.textContent = "La conversation K-TECH s’ouvre. Le message est copié : collez-le dans WhatsApp puis envoyez-le.";
     } catch (error) {
       messagePreview.select();
-      status.textContent = "Copie automatique impossible. Le texte est sélectionné : vous pouvez le copier manuellement ou ouvrir WhatsApp avec le message prêt.";
+      status.textContent = "La conversation K-TECH s’ouvre. La copie automatique a échoué : le message est sélectionné pour une copie manuelle.";
     }
   });
 
-
+  updateMessagePreview();
+})();

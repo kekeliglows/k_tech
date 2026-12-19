@@ -1,5 +1,5 @@
 const quoteContent = document.querySelector("#quote-content");
-const whatsappShareUrl = "https://wa.me/?text=";
+const whatsappContactUrl = "https://wa.me/message/5INQ64EBCUZRP1";
 
 if (quoteContent) {
   const serviceCatalog = {
@@ -123,7 +123,6 @@ if (quoteContent) {
     const quotePriceGuide = document.querySelector("#quote-price-guide");
     const quoteMessage = document.querySelector("#quote-message");
     const whatsappLink = document.querySelector("#quote-whatsapp");
-    const copyButton = document.querySelector("#copy-quote-message");
     const sendStatus = document.querySelector("#quote-send-status");
 
     serviceName.textContent = service.name;
@@ -138,19 +137,25 @@ if (quoteContent) {
       const details = quoteDetails.value.trim();
       const message = `${service.message}\n\nDevis K-TECH\nPrestation : ${service.name}\nTarif : ${service.price}\n${service.priceDetails}\n\nAperçu : ${service.description}${details ? `\n\nPrécisions sur mon besoin : ${details}` : ""}\n\nMerci de confirmer les modalités avant l’intervention.`;
       quoteMessage.value = message;
-      whatsappLink.href = `${whatsappShareUrl}${encodeURIComponent(message)}`;
+      whatsappLink.href = whatsappContactUrl;
       whatsappLink.setAttribute("aria-disabled", "false");
       whatsappLink.removeAttribute("tabindex");
     }
 
     quoteDetails.addEventListener("input", updateQuoteMessage);
-    copyButton.addEventListener("click", async () => {
+    whatsappLink.addEventListener("click", async (event) => {
+      if (!quoteMessage.value) {
+        event.preventDefault();
+        sendStatus.textContent = "Le message du devis n’est pas disponible. Rechargez la page et réessayez.";
+        return;
+      }
+
       try {
         await navigator.clipboard.writeText(quoteMessage.value);
-        sendStatus.textContent = "Message copié. Le bouton WhatsApp ouvrira aussi le partage avec ce tarif prêt : choisissez K-TECH comme destinataire.";
+        sendStatus.textContent = "La conversation K-TECH s’ouvre. Le message du devis est copié : collez-le dans WhatsApp puis envoyez-le.";
       } catch (error) {
         quoteMessage.select();
-        sendStatus.textContent = "Copie automatique impossible. Le texte est sélectionné : vous pouvez le copier manuellement ou ouvrir WhatsApp avec le devis prêt.";
+        sendStatus.textContent = "La conversation K-TECH s’ouvre. La copie automatique a échoué : le message est sélectionné pour une copie manuelle.";
       }
     });
     updateQuoteMessage();
