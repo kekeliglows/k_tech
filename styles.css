@@ -292,6 +292,34 @@ h1, h2, h3, p { margin-top: 0; }
 .message-preview { width: 100%; margin: 3px 0 0; padding: 11px; border-left: 2px solid rgba(103,238,81,.5); background: rgba(255,255,255,.025); color: #aab6c6; font-size: 9px; line-height: 1.7; overflow-wrap: anywhere; }
 .message-builder-form .button[aria-disabled="true"] { border-color: var(--line); background: #253247; color: #8491a4; cursor: not-allowed; }
 .message-builder-note { margin: 0; color: #8491a4; font-size: 9px; line-height: 1.65; }
+.quote-page { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: stretch; gap: 18px; padding-top: 15px; padding-bottom: 95px; }
+.quote-page[hidden] { display: none; }
+.quote-overview, .quote-request { min-width: 0; padding: clamp(22px, 3.2vw, 38px); border: 1px solid var(--line); background: #0b182c; }
+.quote-overview { display: flex; flex-direction: column; min-height: 390px; background: radial-gradient(ellipse at 2% 2%, rgba(103,238,81,.1), transparent 40%), linear-gradient(145deg, #10243b, #0b182c 74%); }
+.quote-overview-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: auto; }
+.quote-index { color: var(--green); font-family: Federant, Georgia, serif; font-size: 25px; }
+.quote-category { padding: 6px 8px; border: 1px solid var(--line); color: #aab6c6; font-size: 8px; font-weight: 700; letter-spacing: .1em; }
+.quote-overview .eyebrow { margin: 28px 0 12px; }
+.quote-overview h2 { margin: 0 0 13px; font-size: clamp(24px, 3vw, 35px); line-height: 1.15; letter-spacing: -.045em; }
+.quote-description { margin: 0; color: #b2bdcc; font-size: 11px; line-height: 1.85; }
+.quote-overview-rule { height: 1px; margin: 22px 0 14px; background: var(--line); }
+.quote-overview-note { margin: 0 0 22px; color: #8491a4; font-size: 9px; line-height: 1.7; }
+.quote-overview .text-link { width: fit-content; }
+.quote-request { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.quote-request .eyebrow { margin-bottom: 3px; }
+.quote-request h2 { margin: 0 0 7px; font-size: clamp(25px, 3vw, 34px); line-height: 1.15; letter-spacing: -.045em; }
+.quote-request label { margin-top: 3px; color: #dce3ed; font-size: 10px; font-weight: 650; }
+.quote-request label span { color: #8491a4; font-weight: 400; }
+.quote-request textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--line); border-radius: 3px; outline: 0; background: #0a1628; color: var(--ink); font: inherit; font-size: 10px; line-height: 1.7; }
+.quote-request textarea:focus { border-color: rgba(103,238,81,.6); }
+.quote-request textarea::placeholder { color: #8290a5; }
+.quote-request textarea#quote-message { min-height: 128px; resize: vertical; color: #c9d3e0; }
+.quote-whatsapp { margin-top: 4px; }
+.quote-send-note { margin: 0; color: #8491a4; font-size: 9px; line-height: 1.7; }
+.quote-error { padding-top: 20px; padding-bottom: 90px; }
+.quote-error h2 { max-width: 580px; font-size: clamp(30px, 4vw, 42px); letter-spacing: -.045em; }
+.quote-error > p:not(.eyebrow) { max-width: 540px; color: var(--muted); font-size: 11px; line-height: 1.8; }
+.quote-error .button { margin-top: 8px; }
 .assistant-section { padding-top: 8px; padding-bottom: 82px; }
 .assistant-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(270px, .65fr); align-items: start; gap: clamp(28px, 5vw, 68px); }
 .assistant-panel { min-width: 0; overflow: hidden; border: 1px solid rgba(103,238,81,.2); border-radius: 5px; background: #0b182c; box-shadow: 0 20px 55px rgba(0,0,0,.17); }
@@ -445,6 +473,11 @@ h1, h2, h3, p { margin-top: 0; }
   .contact-guidance { gap: 22px; padding-bottom: 70px; }
   .message-builder { grid-template-columns: 1fr; gap: 23px; padding-top: 0; padding-bottom: 65px; }
   .message-builder-form { padding: 17px; }
+  .quote-page { grid-template-columns: 1fr; gap: 13px; padding-top: 0; padding-bottom: 70px; }
+  .quote-overview { min-height: 0; }
+  .quote-overview-top { margin-bottom: 15px; }
+  .quote-overview .eyebrow { margin-top: 12px; }
+  .quote-overview, .quote-request { padding: 20px; }
   .assistant-section { padding-bottom: 55px; }
   .assistant-layout { grid-template-columns: 1fr; gap: 34px; }
   .assistant-side { padding-top: 0; }
