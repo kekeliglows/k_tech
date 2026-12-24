@@ -1,5 +1,4 @@
 {
-  "rewrites": [
-    { "source": "/:path", "destination": "/:path.html" }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true
 }
