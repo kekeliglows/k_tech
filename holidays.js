@@ -65,20 +65,20 @@
     const islamicDates = islamicFestivalDates(year);
 
     return [
-      { id: "new-year", name: "Nouvel An", approach: "du Nouvel An", greeting: "une excellente nouvelle année", past: "le Nouvel An", date: dateFor(year, 1, 1) },
-      { id: "liberation-day", name: "Fête de la Libération", approach: "de la Fête de la Libération", greeting: "une belle Fête de la Libération", past: "la Fête de la Libération", date: dateFor(year, 1, 13) },
-      { id: "korite", name: "Korité", approach: "de la Korité", greeting: "une belle fête de Korité", past: "la Korité", date: islamicDates.korite, tentative: true },
-      { id: "easter-monday", name: "Lundi de Pâques", approach: "de Pâques", greeting: "de belles fêtes de Pâques", past: "Pâques", date: addDays(easter, 1) },
-      { id: "independence-day", name: "Fête de l’Indépendance du Togo", approach: "de l’Indépendance du Togo", greeting: "une belle fête de l’Indépendance du Togo", past: "la fête de l’Indépendance du Togo", date: dateFor(year, 4, 27) },
-      { id: "labour-day", name: "Fête du Travail", approach: "de la Fête du Travail", greeting: "une belle Fête du Travail", past: "la Fête du Travail", date: dateFor(year, 5, 1) },
-      { id: "ascension", name: "Ascension", approach: "de l’Ascension", greeting: "une belle fête de l’Ascension", past: "l’Ascension", date: addDays(easter, 39) },
-      { id: "tabaski", name: "Tabaski", approach: "de la Tabaski", greeting: "une belle fête de Tabaski", past: "la Tabaski", date: islamicDates.tabaski, tentative: true },
-      { id: "whit-monday", name: "Lundi de Pentecôte", approach: "de la Pentecôte", greeting: "une belle fête de Pentecôte", past: "la Pentecôte", date: addDays(easter, 50) },
-      { id: "martyrs-day", name: "Journée des Martyrs", approach: "de la Journée des Martyrs", date: dateFor(year, 6, 21), memorial: true },
-      { id: "assumption", name: "Assomption", approach: "de l’Assomption", greeting: "une belle fête de l’Assomption", past: "l’Assomption", date: dateFor(year, 8, 15) },
-      { id: "lome-commemoration", name: "Commémoration de l’attaque de Lomé", approach: "de la Commémoration de l’attaque de Lomé", date: dateFor(year, 9, 23), memorial: true },
-      { id: "all-saints", name: "Toussaint", approach: "de la Toussaint", greeting: "une belle fête de la Toussaint", past: "la Toussaint", date: dateFor(year, 11, 1) },
-      { id: "christmas", name: "Noël", approach: "de Noël", greeting: "de belles fêtes de Noël", past: "Noël", date: dateFor(year, 12, 25) }
+      { id: "new-year", name: "🎆 Nouvel An", approach: "du Nouvel An", greeting: "une excellente nouvelle année 🥂✨", past: "le Nouvel An", date: dateFor(year, 1, 1) },
+      { id: "liberation-day", name: "🇹🇬 Fête de la Libération", approach: "de la Fête de la Libération", greeting: "une belle Fête de la Libération 🇹🇬✊", past: "la Fête de la Libération", date: dateFor(year, 1, 13) },
+      { id: "korite", name: "🌙 Korité", approach: "de la Korité", greeting: "une belle fête de Korité 🌙🤲", past: "la Korité", date: islamicDates.korite, tentative: true },
+      { id: "easter-monday", name: "🐣 Lundi de Pâques", approach: "de Pâques", greeting: "de belles fêtes de Pâques 🐣🌷", past: "Pâques", date: addDays(easter, 1) },
+      { id: "independence-day", name: "🇹🇬 Fête de l’Indépendance du Togo", approach: "de l’Indépendance du Togo", greeting: "une belle fête de l’Indépendance du Togo 🇹🇬🎉", past: "la fête de l’Indépendance du Togo", date: dateFor(year, 4, 27) },
+      { id: "labour-day", name: "🛠️ Fête du Travail", approach: "de la Fête du Travail", greeting: "une belle Fête du Travail 💪🌿", past: "la Fête du Travail", date: dateFor(year, 5, 1) },
+      { id: "ascension", name: "☁️ Ascension", approach: "de l’Ascension", greeting: "une belle fête de l’Ascension 🙏✨", past: "l’Ascension", date: addDays(easter, 39) },
+      { id: "tabaski", name: "🐑 Tabaski", approach: "de la Tabaski", greeting: "une belle fête de Tabaski 🐑🌙", past: "la Tabaski", date: islamicDates.tabaski, tentative: true },
+      { id: "whit-monday", name: "🔥 Lundi de Pentecôte", approach: "de la Pentecôte", greeting: "une belle fête de Pentecôte 🕊️🔥", past: "la Pentecôte", date: addDays(easter, 50) },
+      { id: "martyrs-day", name: "🕯️ Journée des Martyrs", approach: "de la Journée des Martyrs", date: dateFor(year, 6, 21), memorial: true },
+      { id: "assumption", name: "🌹 Assomption", approach: "de l’Assomption", greeting: "une belle fête de l’Assomption 🌹🙏", past: "l’Assomption", date: dateFor(year, 8, 15) },
+      { id: "lome-commemoration", name: "🕯️ Commémoration de l’attaque de Lomé", approach: "de la Commémoration de l’attaque de Lomé", date: dateFor(year, 9, 23), memorial: true },
+      { id: "all-saints", name: "🕊️ Toussaint", approach: "de la Toussaint", greeting: "une belle fête de la Toussaint 🕊️💐", past: "la Toussaint", date: dateFor(year, 11, 1) },
+      { id: "christmas", name: "🎄 Noël", approach: "de Noël", greeting: "de belles fêtes de Noël 🎄🎁", past: "Noël", date: dateFor(year, 12, 25) }
     ].filter((holiday) => holiday.date);
   }
 
@@ -96,20 +96,20 @@
   function getHolidayMessage(holiday, daysUntil) {
     if (holiday.memorial) {
       if (daysUntil > 0) {
-        return `À l’approche ${holiday.approach}, K-TECH se joint au devoir de mémoire.`;
+        return `🕯️ À l’approche ${holiday.approach}, K-TECH se joint au devoir de mémoire.`;
       }
       if (daysUntil === 0) {
-        return `En cette journée de mémoire, K-TECH rend hommage à l’occasion ${holiday.approach}.`;
+        return `🕯️ En cette journée de mémoire, K-TECH rend hommage à l’occasion ${holiday.approach}.`;
       }
-      return `K-TECH garde le souvenir de cette journée de mémoire.`;
+      return `🕯️ K-TECH garde le souvenir de cette journée de mémoire.`;
     }
     if (daysUntil > 0) {
-      return `À l’approche ${holiday.approach}, K-TECH vous adresse ses meilleurs vœux.`;
+      return `⏳ À l’approche ${holiday.approach}, K-TECH vous adresse ses meilleurs vœux. 💐`;
     }
     if (daysUntil === 0) {
-      return `K-TECH vous souhaite ${holiday.greeting} !`;
+      return `🎉 K-TECH vous souhaite ${holiday.greeting} !`;
     }
-    return `K-TECH espère que vous avez passé ${holiday.past}.`;
+    return `😊 K-TECH espère que vous avez passé ${holiday.past}.`;
   }
 
   const today = todayInTogo();
@@ -139,14 +139,16 @@
   const content = document.createElement("div");
   content.className = "holiday-notice-content";
 
+  const onlyMemorials = activeHolidays.every((holiday) => holiday.memorial);
+
   const label = document.createElement("p");
   label.className = "holiday-notice-label";
-  label.textContent = "MESSAGE DE SAISON · K-TECH";
+  label.textContent = onlyMemorials ? "🕯️ JOURNÉE DE MÉMOIRE · K-TECH" : "✨ MESSAGE DE SAISON · K-TECH";
 
   const heading = document.createElement("h2");
   heading.textContent = activeHolidays.length === 1
     ? activeHolidays[0].name
-    : "Fêtes et commémorations";
+    : "📅 Fêtes et commémorations";
 
   const message = document.createElement("p");
   message.className = "holiday-notice-message";
@@ -155,7 +157,7 @@
   const date = document.createElement("p");
   date.className = "holiday-notice-date";
   date.textContent = activeHolidays
-    .map((holiday) => `${holiday.name} : ${frenchDateFormatter.format(holiday.date)}${holiday.tentative ? " · date musulmane indicative, à confirmer localement" : ""}`)
+    .map((holiday) => `${holiday.name} : 📅 ${frenchDateFormatter.format(holiday.date)}${holiday.tentative ? " · ⚠️ date musulmane indicative, à confirmer localement" : ""}`)
     .join(" | ");
 
   const closeButton = document.createElement("button");
